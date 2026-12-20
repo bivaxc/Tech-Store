@@ -1,18 +1,17 @@
-import { CategoryMenu, Hero, Incentives, ProductsSection } from "@/components";
+import HomeMarketplace from "@/components/HomeMarketplace";
+import apiClient from "@/lib/api";
 
-export default function Home() {
-  return (
-    <main
-      className="overflow-hidden bg-white text-slate-900"
-      style={{
-        background:
-          "radial-gradient(900px 500px at 100% 0%, rgba(120, 214, 160, 0.18), transparent 60%), radial-gradient(800px 500px at 0% 45%, rgba(120, 214, 160, 0.14), transparent 60%), linear-gradient(180deg, #ffffff 0%, #f1faf4 52%, #ffffff 100%)",
-      }}
-    >
-      <Hero />
-      <CategoryMenu />
-      <ProductsSection />
-      <Incentives />
-    </main>
-  );
+export default async function Home() {
+  let products: any[] = [];
+  try {
+    const response = await apiClient.get("/api/products?mode=catalogue", { cache: "no-store" });
+    if (response.ok) {
+      const result = await response.json();
+      products = Array.isArray(result) ? result : [];
+    }
+  } catch (error) {
+    console.error("Homepage catalogue error:", error);
+  }
+
+  return <HomeMarketplace products={products} />;
 }
