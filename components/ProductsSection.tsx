@@ -2,7 +2,7 @@ import React from "react";
 import ProductItem from "./ProductItem";
 import apiClient from "@/lib/api";
 import Link from "next/link";
-import { FiArrowRight, FiPackage } from "react-icons/fi";
+import { FiArrowRight } from "react-icons/fi";
 import EstimatedCatalogue from "./EstimatedCatalogue";
 
 const ProductsSection = async () => {
