@@ -18,7 +18,37 @@ const categories = [
 ];
 
 const Hero = () => (
-  <section className="animate-fade-up mx-auto max-w-screen-2xl px-4 pb-8 pt-6 sm:px-8 lg:px-12 lg:pt-8">
+  <section className="md:hidden px-4 pb-5 pt-4">
+    <div className="mb-4">
+      <p className="text-xs font-semibold uppercase tracking-wider text-emerald-700">Your tech marketplace</p>
+      <h1 className="mt-1 text-2xl font-extrabold tracking-tight text-slate-900">What are you building?</h1>
+      <p className="mt-1 text-sm text-slate-500">Find the parts and tools for your next idea.</p>
+    </div>
+    <div className="mb-4 flex gap-2 overflow-x-auto pb-1">
+      {categories.map((category) => <Link key={category} href="/shop" className="shrink-0 rounded-full border border-slate-200 bg-white px-4 py-2 text-xs font-semibold text-slate-700">{category}</Link>)}
+    </div>
+    <Link href="/shop" className="relative flex min-h-[156px] items-center overflow-hidden rounded-2xl bg-[#0b4934] p-5 text-white shadow-sm">
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img src={ESP32_IMAGE} alt="ESP32 development board" className="absolute inset-y-0 right-0 h-full w-2/5 object-cover opacity-40" />
+      <div className="relative z-10 max-w-[68%]">
+        <span className="text-[10px] font-bold uppercase tracking-widest text-emerald-200">Featured collection</span>
+        <h2 className="mt-2 text-xl font-extrabold leading-tight">Build something brilliant.</h2>
+        <p className="mt-2 text-xs text-emerald-50">Boards, sensors and electronics.</p>
+        <span className="mt-3 inline-flex rounded-full bg-white px-4 py-2 text-xs font-bold text-emerald-900">Explore shop</span>
+      </div>
+    </Link>
+    <div className="mt-4 grid grid-cols-2 gap-3">
+      <Link href="/shop" className="flex items-center gap-3 rounded-xl border border-slate-100 bg-white p-3 shadow-sm">
+        {/* eslint-disable-next-line @next/next/no-img-element */}<img src={UNO_IMAGE} alt="Arduino Uno R3" className="h-12 w-12 object-contain" />
+        <span className="text-xs font-bold text-slate-800">Boards & controllers</span>
+      </Link>
+      <Link href="/shop" className="flex items-center gap-3 rounded-xl border border-slate-100 bg-white p-3 shadow-sm">
+        {/* eslint-disable-next-line @next/next/no-img-element */}<img src={SIM800_IMAGE} alt="SIM800L module" className="h-12 w-12 object-contain" />
+        <span className="text-xs font-bold text-slate-800">Wireless modules</span>
+      </Link>
+    </div>
+  </section>
+  <section className="animate-fade-up mx-auto hidden max-w-screen-2xl px-4 pb-8 pt-6 sm:px-8 lg:px-12 lg:pt-8 md:block">
     <div className="grid gap-4 lg:grid-cols-[230px_minmax(0,1fr)_245px]">
       <aside className="hidden overflow-hidden rounded-2xl border border-emerald-100 bg-white shadow-sm lg:block">
         <div className="border-b border-emerald-100 px-5 py-4">
