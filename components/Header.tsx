@@ -21,7 +21,7 @@ const BrandWordmark = ({ compact = false }: { compact?: boolean }) => (
     aria-label="TECH STORE"
   >
     TECH<span className="ml-1 text-emerald-700">STORE</span>
-    <span className="ml-1.5 mt-0.5 h-2 w-2 self-start rounded-full bg-emerald-100" />
+    <span className="ml-1.5 mt-0.5 h-2 w-2 self-start rounded-full bg-emerald-500" />
   </span>
 );
 
@@ -78,7 +78,7 @@ const Header = () => {
   }, [session?.user?.email, wishlist.length]);
 
   return (
-    <header className="sticky top-0 z-50 border-b border-slate-100 bg-white/95 backdrop-blur-xl">
+    <header className="sticky top-0 z-50 border-b border-emerald-100 bg-white/95 backdrop-blur-xl">
       {pathname.startsWith("/admin") === false && (
         <div className="mx-auto flex max-w-screen-2xl flex-wrap items-center justify-between gap-4 bg-white px-5 py-5 sm:px-8 lg:flex-nowrap lg:px-12 lg:py-6">
           <Link href="/" className="shrink-0" aria-label="TECH STORE home">
