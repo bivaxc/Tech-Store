@@ -2,14 +2,12 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useSession } from "next-auth/react";
 import { FiHome, FiGrid, FiHeart, FiShoppingCart, FiUser, FiCpu, FiSmartphone, FiCode, FiHeadphones } from "react-icons/fi";
 import { useProductStore } from "@/app/_zustand/store";
 import { useWishlistStore } from "@/app/_zustand/wishlistStore";
 
 const StoreNavigation = () => {
   const pathname = usePathname();
-  const { data: session } = useSession();
   const { allQuantity } = useProductStore();
   const { wishQuantity } = useWishlistStore();
 
