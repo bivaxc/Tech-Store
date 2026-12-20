@@ -1,70 +1,45 @@
-// *********************
-// Role of the component: Product item component 
-// Name of the component: ProductItem.tsx
-// Developer: Aleksandar Kuzmanovic
-// Version: 1.0
-// Component call: <ProductItem product={product} color={color} />
-// Input parameters: { product: Product; color: string; }
-// Output: Product item component that contains product image, title, link to the single product page, price, button...
-// *********************
-
 import Image from "next/image";
 import React from "react";
 import Link from "next/link";
-
+import { FiArrowUpRight, FiShoppingBag } from "react-icons/fi";
 import { sanitize } from "@/lib/sanitize";
+
+const formatUGX = (amount: number) =>
+  new Intl.NumberFormat("en-UG", {
+    style: "currency",
+    currency: "UGX",
+    maximumFractionDigits: 0,
+  }).format(Number(amount) || 0);
 
 const ProductItem = ({
   product,
-  color,
 }: {
   product: Product;
   color: string;
 }) => {
   return (
-    <div className="flex flex-col items-center gap-y-2">
-      <Link href={`/product/${product.slug}`}>
+    <article className="group flex min-w-0 flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition duration-300 hover:-translate-y-1 hover:border-slate-300 hover:shadow-xl hover:shadow-slate-200/70">
+      <Link href={`/product/${product.slug}`} className="relative flex h-44 items-center justify-center overflow-hidden bg-slate-50 p-4 sm:h-60">
         <Image
-          src={
-            product.mainImage
-              ? `/${product.mainImage}`
-              : "/product_placeholder.jpg"
-          }
-          width="0"
-          height="0"
-          sizes="100vw"
-          className="w-auto h-[300px]"
+          src={product.mainImage ? `/${product.mainImage}` : "/product_placeholder.jpg"}
+          width={500}
+          height={500}
+          sizes="(max-width: 640px) 50vw, 25vw"
+          className="h-full w-full object-contain transition duration-500 group-hover:scale-105"
           alt={sanitize(product?.title) || "Product image"}
         />
+        <span className="absolute right-3 top-3 rounded-full bg-white/90 p-2 text-slate-700 shadow-sm"><FiArrowUpRight /></span>
       </Link>
-      <Link
-        href={`/product/${product.slug}`}
-        className={
-          color === "black"
-            ? `text-xl text-black font-normal mt-2 uppercase`
-            : `text-xl text-white font-normal mt-2 uppercase`
-        }
-      >
-        {sanitize(product.title)}
-      </Link>
-      <p
-        className={
-          color === "black"
-            ? "text-lg text-black font-semibold"
-            : "text-lg text-white font-semibold"
-        }
-      >
-        ${product.price}
-      </p>
-
-  
-      <Link
-        href={`/product/${product?.slug}`}
-        className="block flex justify-center items-center w-full uppercase bg-white px-0 py-2 text-base border border-black border-gray-300 font-bold text-blue-600 shadow-sm hover:bg-black hover:bg-gray-100 focus:outline-none focus:ring-2"
-      >
-        <p>View product</p>
-      </Link>
-    </div>
+      <div className="flex flex-1 flex-col p-3 sm:p-4">
+        <Link href={`/product/${product.slug}`} className="line-clamp-2 min-h-10 text-sm font-semibold leading-5 text-slate-800 transition hover:text-red-600 sm:text-base">
+          {sanitize(product.title)}
+        </Link>
+        <p className="mt-3 text-base font-extrabold tracking-tight text-slate-950 sm:text-lg">{formatUGX(product.price)}</p>
+        <Link href={`/product/${product.slug}`} className="mt-4 inline-flex items-center justify-center gap-2 rounded-xl bg-slate-950 px-3 py-2.5 text-xs font-bold text-white transition hover:bg-red-600 sm:text-sm">
+          <FiShoppingBag /> View product
+        </Link>
+      </div>
+    </article>
   );
 };
 
