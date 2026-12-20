@@ -2,7 +2,16 @@
 @tailwind components;
 @tailwind utilities;
 
-/* TECH STORE brand accents */
+:root {
+  color-scheme: light;
+  scroll-behavior: smooth;
+}
+
+body {
+  background: #ffffff;
+  color: #0f172a;
+}
+
 .range {
   --range-shdw: #eab308;
 }
@@ -20,4 +29,31 @@
     linear-gradient(-45deg, #eab308 40%, transparent 40.99%),
     linear-gradient(45deg, #eab308 30%, white 30.99%, white 40%, transparent 40.99%),
     linear-gradient(-45deg, white 50%, #eab308 50.99%);
+}
+
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+.animate-fade-up {
+  animation: fade-up 700ms ease-out both;
+}
+
+.animate-float {
+  animation: float 5s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
