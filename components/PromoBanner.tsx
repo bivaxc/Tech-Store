@@ -31,7 +31,7 @@ export default function PromoBanner({ products = [] }: { products?: PromoProduct
       </div>
       <div className="flex snap-x snap-mandatory gap-3 overflow-x-auto pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden" onScroll={(event) => { const el = event.currentTarget; const index = Math.round(el.scrollLeft / (el.firstElementChild?.clientWidth ? el.firstElementChild.clientWidth + 12 : 1)); if (index >= 0 && index < campaigns.length) setActive(index); }}>
         {campaigns.map((campaign, index) => (
-          <article key={campaign.tag} className="relative min-w-[88%] snap-start overflow-hidden rounded-[22px] bg-gradient-to-br from-[#075b3d] via-[#08734b] to-[#19a36a] p-4 text-white shadow-sm">
+          <article id={`promo-slide-${index}`} key={campaign.tag} className="relative min-w-[88%] snap-start overflow-hidden rounded-[22px] bg-gradient-to-br from-[#075b3d] via-[#08734b] to-[#19a36a] p-4 text-white shadow-sm">
             <div className="absolute -right-10 -top-12 h-44 w-44 rounded-full bg-white/10" />
             <div className="relative z-10 flex items-start justify-between gap-2">
               <div className="max-w-[58%]">
