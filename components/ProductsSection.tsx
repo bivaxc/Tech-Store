@@ -21,7 +21,7 @@ const ProductsSection = async () => {
   }
 
   return (
-    <section className="bg-white px-5 py-14 sm:px-8 lg:px-12">
+    <section className="animate-fade-up bg-white px-5 py-14 sm:px-8 lg:px-12">
       <div className="mx-auto max-w-screen-2xl">
         <div className="mb-9 flex items-end justify-between gap-4">
           <div>
