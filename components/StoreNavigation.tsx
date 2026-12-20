@@ -72,7 +72,7 @@ const StoreNavigation = () => {
           <nav
             id="store-navigation-menu"
             aria-label="Main navigation"
-            className="absolute left-0 top-12 z-[80] w-64 overflow-hidden rounded-2xl border border-emerald-100 bg-white p-2 shadow-xl shadow-slate-900/15"
+            className="menu-enter absolute left-0 top-12 z-[80] w-64 overflow-hidden rounded-2xl border border-emerald-100 bg-white p-2 shadow-xl shadow-slate-900/15"
           >
             <div className="border-b border-emerald-50 px-3 py-3">
               <p className="text-xs font-extrabold uppercase tracking-[0.16em] text-emerald-700">TECH STORE</p>
