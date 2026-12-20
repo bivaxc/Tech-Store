@@ -53,6 +53,7 @@ const ProductItem = ({ product }: { product: Product; color: string }) => {
         >
           <FiShoppingBag /> {product.inStock > 0 ? "Add to cart" : "Out of stock"}
         </button>
+        <Link href={`/product/${product.slug}#reviews`} className="mt-2 text-center text-[11px] font-semibold text-slate-500 transition hover:text-emerald-700">Read reviews / Review this product</Link>
       </div>
     </article>
   );
