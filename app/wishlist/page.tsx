@@ -7,7 +7,7 @@ import { useWishlistStore } from "@/app/_zustand/wishlistStore";
 import { useProductStore } from "@/app/_zustand/store";
 import { formatUGX } from "@/lib/utils";
 
-const imageSrc = (value?: string) => {
+const imageSrc = (value: string | null | undefined) => {
   if (!value) return "/product_placeholder.jpg";
   return /^https?:\/\//i.test(value) || value.startsWith("/") ? value : `/${value}`;
 };
