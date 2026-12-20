@@ -72,7 +72,7 @@ const ReviewSection = ({ productId }: { productId: string }) => {
     : 0;
 
   return (
-    <section className="mt-12 rounded-2xl border border-emerald-100 bg-white p-5 sm:p-7">
+    <section id="reviews" className="mt-12 scroll-mt-28 rounded-2xl border border-emerald-100 bg-white p-5 sm:p-7">
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
           <p className="text-xs font-bold uppercase tracking-wider text-emerald-700">Customer feedback</p>
