@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useSession } from "next-auth/react";
-import { FiHome, FiGrid, FiHeart, FiShoppingCart, FiUser } from "react-icons/fi";
+import { FiHome, FiGrid, FiHeart, FiShoppingCart, FiUser, FiCpu, FiSmartphone, FiCode, FiHeadphones } from "react-icons/fi";
 import { useProductStore } from "@/app/_zustand/store";
 import { useWishlistStore } from "@/app/_zustand/wishlistStore";
 
@@ -28,11 +28,11 @@ const StoreNavigation = () => {
       <nav aria-label="Store navigation" className="hidden border-y border-slate-100 bg-white md:block">
         <div className="mx-auto flex max-w-screen-2xl items-center justify-between px-5 sm:px-8 lg:px-12">
           <div className="flex items-center gap-8 py-3">
-            <Link href="/shop" className="text-sm font-bold text-slate-900 transition hover:text-red-600">Shop all</Link>
-            <Link href="/shop" className="text-sm font-medium text-slate-600 transition hover:text-red-600">Electronics</Link>
-            <Link href="/shop" className="text-sm font-medium text-slate-600 transition hover:text-red-600">Components</Link>
-            <Link href="/shop" className="text-sm font-medium text-slate-600 transition hover:text-red-600">Development boards</Link>
-            <Link href="/shop" className="text-sm font-medium text-slate-600 transition hover:text-red-600">Accessories</Link>
+            <Link href="/shop" className="inline-flex items-center gap-2 text-sm font-bold text-slate-900 transition hover:text-red-600"><FiGrid /> Shop all</Link>
+            <Link href="/shop" className="inline-flex items-center gap-2 text-sm font-medium text-slate-600 transition hover:text-red-600"><FiSmartphone /> Electronics</Link>
+            <Link href="/shop" className="inline-flex items-center gap-2 text-sm font-medium text-slate-600 transition hover:text-red-600"><FiCpu /> Components</Link>
+            <Link href="/shop" className="inline-flex items-center gap-2 text-sm font-medium text-slate-600 transition hover:text-red-600"><FiCode /> Development boards</Link>
+            <Link href="/shop" className="inline-flex items-center gap-2 text-sm font-medium text-slate-600 transition hover:text-red-600"><FiHeadphones /> Accessories</Link>
           </div>
           <span className="text-xs font-semibold uppercase tracking-wider text-slate-400">Smart tech. Fair prices.</span>
         </div>
