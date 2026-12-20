@@ -131,7 +131,7 @@ export const CartModule = () => {
               Order total
             </dt>
             <dd className="text-base font-medium text-gray-900">
-              ${formatUGX(total)}
+              {formatUGX(total)}
             </dd>
           </div>
         </dl>
