@@ -1,15 +1,6 @@
-// *********************
-// Role of the component: Category Item that will display category icon, category name and link to the category
-// Name of the component: CategoryItem.tsx
-// Developer: Aleksandar Kuzmanovic
-// Version: 1.0
-// Component call: <CategoryItem title={title} href={href} ><Image /></CategoryItem>
-// Input parameters: CategoryItemProps interface
-// Output: Category icon, category name and link to the category
-// *********************
-
 import Link from "next/link";
 import React, { type ReactNode } from "react";
+import { FiArrowUpRight } from "react-icons/fi";
 
 interface CategoryItemProps {
   children: ReactNode;
@@ -19,12 +10,9 @@ interface CategoryItemProps {
 
 const CategoryItem = ({ title, children, href }: CategoryItemProps) => {
   return (
-    <Link href={href}>
-      <div className="flex flex-col items-center gap-y-2 cursor-pointer bg-white py-5 text-black hover:bg-gray-100">
-        {children}
-
-        <h3 className="font-semibold text-xl">{title}</h3>
-      </div>
+    <Link href={href} className="group flex min-h-36 flex-col items-center justify-center gap-3 rounded-2xl border border-slate-200 bg-white p-4 text-center shadow-sm transition duration-300 hover:-translate-y-1 hover:border-yellow-400 hover:shadow-lg hover:shadow-slate-200/70">
+      <span className="flex h-16 w-16 items-center justify-center rounded-2xl bg-slate-50 transition-colors group-hover:bg-yellow-50">{children}</span>
+      <span className="flex items-center gap-1 text-sm font-bold text-slate-800 sm:text-base">{title}<FiArrowUpRight className="text-slate-400 transition group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-red-600" /></span>
     </Link>
   );
 };

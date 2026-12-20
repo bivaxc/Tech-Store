@@ -1,8 +1,4 @@
 const express = require("express");
-const path = require('path');
-// Load env from server/.env then fallback to project root .env
-require('dotenv').config({ path: path.join(__dirname, '.env') });
-require('dotenv').config({ path: path.join(__dirname, '..', '.env') });
 const bcrypt = require('bcryptjs');
 const fileUpload = require("express-fileupload");
 const productsRouter = require("./routes/products");
@@ -18,6 +14,7 @@ const orderProductRouter = require('./routes/customer_order_product');
 const notificationsRouter = require('./routes/notifications');
 const merchantRouter = require('./routes/merchant'); // Add this line
 const bulkUploadRouter = require('./routes/bulkUpload');
+const productReviewsRouter = require("./routes/productReviews");
 var cors = require("cors");
 
 // Import logging middleware
@@ -45,6 +42,7 @@ const {
 } = require('./utills/errorHandler');
 
 const app = express();
+const prisma = require("./utills/db");
 
 // Trust proxy for accurate IP addresses
 app.set('trust proxy', 1);
@@ -64,6 +62,7 @@ app.use(errorLogger);
 const allowedOrigins = [
   'http://localhost:3000',
   'http://localhost:3001',
+  'https://tech-store-web-w0de.onrender.com',
   process.env.NEXTAUTH_URL,
   process.env.FRONTEND_URL,
 ].filter(Boolean); // Remove undefined values
@@ -88,7 +87,7 @@ const corsOptions = {
     const msg = 'The CORS policy for this site does not allow access from the specified Origin.';
     return callback(new Error(msg), false);
   },
-  methods: ["GET", "POST", "PUT", "DELETE"],
+  methods: ["GET", "POST", "PUT", "DELETE", "OPTIONS"],
   allowedHeaders: ["Content-Type", "Authorization"],
   credentials: true, // Allow cookies and authorization headers
 };
@@ -119,6 +118,7 @@ app.use("/api/users/email", authLimiter); // For login attempts via email lookup
 
 
 app.use("/api/products", productsRouter);
+app.use("/api/reviews", productReviewsRouter);
 app.use("/api/categories", categoryRouter);
 app.use("/api/images", productImagesRouter);
 app.use("/api/main-image", mainImageRouter);
@@ -133,13 +133,25 @@ app.use("/api/merchants", merchantRouter);
 app.use("/api/bulk-upload", bulkUploadRouter);
 
 // Health check endpoint (no rate limiting)
-app.get('/health', (req, res) => {
-  res.status(200).json({ 
-    status: 'OK', 
-    timestamp: new Date().toISOString(),
-    rateLimiting: 'enabled',
-    requestId: req.reqId
-  });
+app.get('/health', async (req, res) => {
+  try {
+    await prisma.$queryRaw`SELECT 1`;
+    return res.status(200).json({
+      status: 'OK',
+      database: 'connected',
+      timestamp: new Date().toISOString(),
+      rateLimiting: 'enabled',
+      requestId: req.reqId
+    });
+  } catch (error) {
+    console.error('Health check database failure:', error);
+    return res.status(503).json({
+      status: 'DEGRADED',
+      database: 'unavailable',
+      timestamp: new Date().toISOString(),
+      requestId: req.reqId
+    });
+  }
 });
 
 // Rate limit info endpoint

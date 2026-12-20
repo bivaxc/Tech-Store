@@ -1,69 +1,32 @@
-// *********************
-// Role of the component: Quantity input for incrementing and decrementing product quantity on the cart page
-// Name of the component: QuantityInputCart.tsx
-// Developer: Aleksandar Kuzmanovic
-// Version: 1.0
-// Component call: <QuantityInputCart product={product} />
-// Input parameters: { product: ProductInCart }
-// Output: one number input and two buttons
-// *********************
-
 "use client";
+
 import { ProductInCart, useProductStore } from "@/app/_zustand/store";
-import React, { useState } from "react";
-import { FaPlus } from "react-icons/fa6";
-import { FaMinus } from "react-icons/fa6";
+import React from "react";
+import { FiPlus, FiMinus } from "react-icons/fi";
 
-const QuantityInputCart = ({ product } : { product: ProductInCart }) => {
-  const [quantityCount, setQuantityCount] = useState<number>(product.amount);
-  const { updateCartAmount, calculateTotals } = useProductStore();
-
-  const handleQuantityChange = (actionName: string): void => {
-    if (actionName === "plus") {
-      setQuantityCount(() => quantityCount + 1);
-      updateCartAmount(product.id, quantityCount + 1);
-      calculateTotals();
-
-      
-    } else if (actionName === "minus" && quantityCount !== 1) {
-      setQuantityCount(() => quantityCount - 1);
-      updateCartAmount(product.id, quantityCount - 1);
-      calculateTotals();
-    }
-  };
+const QuantityInputCart = ({ product }: { product: ProductInCart }) => {
+  const updateCartAmount = useProductStore((state) => state.updateCartAmount);
 
   return (
-    <div>
-      <label htmlFor="Quantity" className="sr-only">
-        {" "}
-        Quantity{" "}
-      </label>
-
-      <div className="flex items-center justify-center rounded border border-gray-200 w-32">
-        <button
-          type="button"
-          className="size-10 leading-10 text-gray-600 transition hover:opacity-75 flex items-center justify-center"
-          onClick={() => handleQuantityChange("minus")}
-        >
-          <FaMinus />
-        </button>
-
-        <input
-          type="number"
-          id="Quantity"
-          disabled={true}
-          value={quantityCount}
-          className="h-10 w-16 border-transparent text-center [-moz-appearance:_textfield] sm:text-sm [&::-webkit-inner-spin-button]:m-0 [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:m-0 [&::-webkit-outer-spin-button]:appearance-none"
-        />
-
-        <button
-          type="button"
-          className="size-10 leading-10 text-gray-600 transition hover:opacity-75 flex items-center justify-center"
-          onClick={() => handleQuantityChange("plus")}
-        >
-          <FaPlus />
-        </button>
-      </div>
+    <div className="inline-flex h-10 items-center overflow-hidden rounded-xl border border-emerald-100 bg-white">
+      <button
+        type="button"
+        aria-label={`Reduce ${product.title} quantity`}
+        disabled={product.amount <= 1}
+        className="flex h-10 w-10 items-center justify-center text-slate-600 transition hover:bg-emerald-50 disabled:cursor-not-allowed disabled:opacity-30"
+        onClick={() => updateCartAmount(product.id, product.amount - 1)}
+      >
+        <FiMinus />
+      </button>
+      <span aria-live="polite" className="min-w-8 text-center text-sm font-bold text-slate-900">{product.amount}</span>
+      <button
+        type="button"
+        aria-label={`Increase ${product.title} quantity`}
+        className="flex h-10 w-10 items-center justify-center text-slate-600 transition hover:bg-emerald-50"
+        onClick={() => updateCartAmount(product.id, product.amount + 1)}
+      >
+        <FiPlus />
+      </button>
     </div>
   );
 };

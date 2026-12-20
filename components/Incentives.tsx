@@ -1,40 +1,43 @@
-// *********************
-// Role of the component: Incentives on home page like Free Shipping, 24/7 Customer Support, Fast Shopping Cart...
-// Name of the component: Incentives.tsx
-// Developer: Aleksandar Kuzmanovic
-// Version: 1.0
-// Component call: <Incentives />
-// Input parameters: no input parameters
-// Output: Incentives section
-// *********************
+import React from "react";
+import { FiHeadphones, FiShield, FiTruck } from "react-icons/fi";
 
-import { incentives } from '@/lib/utils'
-import Image from 'next/image'
-import React from 'react'
+const benefits = [
+  {
+    title: "Convenient delivery",
+    description: "Delivery arrangements that work for your location.",
+    Icon: FiTruck,
+  },
+  {
+    title: "Helpful support",
+    description: "Get assistance when choosing the right tech.",
+    Icon: FiHeadphones,
+  },
+  {
+    title: "Simple shopping",
+    description: "Clear product information and straightforward ordering.",
+    Icon: FiShield,
+  },
+];
 
-const Incentives = () => {
-  return (
-    <div>
-      <h2 className='text-3xl text-center py-5'>Best Customer Benefits</h2>
-    <div className="mx-auto max-w-screen-2xl py-10 sm:px-2 lg:px-4">
-      <div className="mx-auto grid max-w-2xl grid-cols-1 gap-x-8 gap-y-10 px-4 lg:max-w-none lg:grid-cols-3">
-        {incentives.map((incentive) => (
-          <div key={incentive.name} className="text-center sm:flex sm:text-left lg:block lg:text-center">
-            <div className="sm:flex-shrink-0">
-              <div className="flow-root">
-                <Image width={48} height={48} className="mx-auto" src={incentive.imageSrc} alt={incentive.name} />
-              </div>
-            </div>
-            <div className="mt-3 sm:ml-3 sm:mt-0 lg:ml-0 lg:mt-3">
-              <h3 className="text-sm font-medium text-gray-900">{incentive.name}</h3>
-              <p className="mt-2 text-sm text-gray-500">{incentive.description}</p>
-            </div>
+const Incentives = () => (
+  <section className="border-t border-emerald-100 bg-white px-4 py-6 sm:px-8 lg:px-12">
+    <div className="mx-auto grid max-w-screen-2xl gap-3 md:grid-cols-3">
+      {benefits.map(({ title, description, Icon }) => (
+        <div
+          key={title}
+          className="flex items-start gap-3 rounded-xl border border-emerald-100 bg-[#f7fcf8] p-3 transition hover:border-emerald-200 hover:shadow-sm"
+        >
+          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-emerald-100 text-base text-emerald-800">
+            <Icon />
+          </span>
+          <div>
+            <h3 className="text-sm font-bold text-slate-950">{title}</h3>
+            <p className="mt-0.5 text-xs leading-5 text-slate-600">{description}</p>
           </div>
-        ))}
-      </div>
+        </div>
+      ))}
     </div>
-  </div>
-  )
-}
+  </section>
+);
 
-export default Incentives
+export default Incentives;

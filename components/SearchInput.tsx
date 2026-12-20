@@ -1,42 +1,43 @@
-// *********************
-// Role of the component: Search input element located in the header but it can be used anywhere in your application
-// Name of the component: SearchInput.tsx
-// Developer: Aleksandar Kuzmanovic
-// Version: 1.0
-// Component call: <SearchInput />
-// Input parameters: no input parameters
-// Output: form with search input and button
-// *********************
-
 "use client";
+
 import { useRouter } from "next/navigation";
 import React, { useState } from "react";
+import { FiSearch } from "react-icons/fi";
 import { sanitize } from "@/lib/sanitize";
 
 const SearchInput = () => {
   const [searchInput, setSearchInput] = useState<string>("");
   const router = useRouter();
 
-  // function for modifying URL for searching products
   const searchProducts = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    // Sanitize the search input before using it in URL
-    const sanitizedSearch = sanitize(searchInput);
+    const sanitizedSearch = sanitize(searchInput.trim());
+    if (!sanitizedSearch) return;
     router.push(`/search?search=${encodeURIComponent(sanitizedSearch)}`);
     setSearchInput("");
   };
 
   return (
-    <form className="flex w-full justify-center" onSubmit={searchProducts}>
+    <form
+      className="flex h-9 w-full max-w-xs overflow-hidden rounded-xl border border-emerald-100 bg-white shadow-sm transition focus-within:border-emerald-400 focus-within:shadow-md"
+      onSubmit={searchProducts}
+      role="search"
+    >
       <input
-        type="text"
+        type="search"
         value={searchInput}
         onChange={(e) => setSearchInput(e.target.value)}
-        placeholder="Type here"
-        className="bg-gray-50 input input-bordered w-[70%] rounded-r-none outline-none focus:outline-none max-sm:w-full"
+        placeholder="Search products..."
+        aria-label="Search products"
+        className="min-w-0 flex-1 rounded-l-xl border-0 bg-slate-50 px-3 text-xs text-slate-800 outline-none placeholder:text-slate-400 focus:outline-none focus:ring-0"
       />
-      <button type="submit" className="btn bg-blue-500 text-white rounded-l-none rounded-r-xl hover:bg-blue-600">
-        Search
+      <button
+        type="submit"
+        aria-label="Search"
+        title="Search"
+        className="flex w-10 shrink-0 items-center justify-center bg-emerald-600 text-white transition hover:bg-emerald-700 active:scale-95"
+      >
+        <FiSearch size={17} aria-hidden="true" />
       </button>
     </form>
   );

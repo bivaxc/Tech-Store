@@ -1,12 +1,12 @@
 "use client";
 import { SectionTitle } from "@/components";
 import { useProductStore } from "../_zustand/store";
-import Image from "next/image";
 import { useEffect, useState } from "react";
 import { useSession } from "next-auth/react";
 import toast from "react-hot-toast";
 import { useRouter } from "next/navigation";
 import apiClient from "@/lib/api";
+import { formatUGX } from "@/lib/utils";
 
 const CheckoutPage = () => {
   const { data: session } = useSession();
@@ -26,6 +26,8 @@ const CheckoutPage = () => {
   
   const [isSubmitting, setIsSubmitting] = useState(false);
   const { products, total, clearCart } = useProductStore();
+  const shippingFee = products.length > 0 ? 10000 : 0;
+  const orderTotal = total + shippingFee;
   const router = useRouter();
 
   // Add validation functions that match server requirements
@@ -156,7 +158,7 @@ const CheckoutPage = () => {
         apartment: checkoutForm.apartment.trim(),
         postalCode: checkoutForm.postalCode.trim(),
         status: "pending",
-        total: total,
+        total: orderTotal,
         city: checkoutForm.city.trim(),
         country: checkoutForm.country.trim(),
         orderNotice: checkoutForm.orderNotice.trim(),
@@ -365,19 +367,20 @@ const CheckoutPage = () => {
             >
               {products.map((product) => (
                 <li key={product?.id} className="flex items-start space-x-4 py-6">
-                  <Image
-                    src={product?.image ? `/${product?.image}` : "/product_placeholder.jpg"}
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={product?.image ? ((product.image.startsWith("https://") || product.image.startsWith("http://")) || product.image.startsWith("/") ? product.image : `/${product.image}`) : "/product_placeholder.jpg"}
                     alt={product?.title}
                     width={80}
                     height={80}
-                    className="h-20 w-20 flex-none rounded-md object-cover object-center"
+                    className="h-20 w-20 flex-none rounded-md object-contain object-center"
                   />
                   <div className="flex-auto space-y-1">
                     <h3>{product?.title}</h3>
                     <p className="text-gray-500">x{product?.amount}</p>
                   </div>
                   <p className="flex-none text-base font-medium">
-                    ${product?.price}
+                    {formatUGX(product?.price || 0)}
                   </p>
                 </li>
               ))}
@@ -386,20 +389,20 @@ const CheckoutPage = () => {
             <dl className="hidden space-y-6 border-t border-gray-200 pt-6 text-sm font-medium text-gray-900 lg:block">
               <div className="flex items-center justify-between">
                 <dt className="text-gray-600">Subtotal</dt>
-                <dd>${total}</dd>
+                <dd>{formatUGX(total)}</dd>
               </div>
               <div className="flex items-center justify-between">
-                <dt className="text-gray-600">Shipping</dt>
-                <dd>$5</dd>
+                <dt className="text-gray-600">Standard shipping</dt>
+                <dd>{formatUGX(shippingFee)}</dd>
               </div>
               <div className="flex items-center justify-between">
                 <dt className="text-gray-600">Taxes</dt>
-                <dd>${total / 5}</dd>
+                <dd>Included</dd>
               </div>
               <div className="flex items-center justify-between border-t border-gray-200 pt-6">
                 <dt className="text-base">Total</dt>
                 <dd className="text-base">
-                  ${total === 0 ? 0 : Math.round(total + total / 5 + 5)}
+                  {formatUGX(orderTotal)}
                 </dd>
               </div>
             </dl>

@@ -14,6 +14,7 @@ import { FaSquareFacebook } from "react-icons/fa6";
 import { FaSquareXTwitter } from "react-icons/fa6";
 import { FaSquarePinterest } from "react-icons/fa6";
 import { sanitize } from "@/lib/sanitize";
+import ReviewSection from "@/components/ReviewSection";
 
 interface ImageItem {
   imageID: string;
@@ -136,6 +137,7 @@ const SingleProductPage = async ({ params }: SingleProductPageProps) => {
         </div>
         <div className="py-16">
           <ProductTabs product={product} />
+          <ReviewSection productId={product.id} />
         </div>
       </div>
     </div>

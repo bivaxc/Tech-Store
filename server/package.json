@@ -5,7 +5,7 @@
   "main": "index.js",
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
-    "start": "node app.js",
+    "start": "npx prisma db push --schema=../prisma/schema.prisma && node scripts/seed-catalogue.js && node app.js",
     "logs": "node view-logs.js",
     "logs:access": "node view-logs.js access",
     "logs:error": "node view-logs.js error",
@@ -28,6 +28,7 @@
     "csv-parse": "^5.6.0",
     "express": "^4.18.3",
     "express-fileupload": "^1.4.0",
+    "express-rate-limit": "^7.5.1",
     "form-data": "^4.0.4",
     "morgan": "^1.10.1",
     "mysql": "^2.18.1",

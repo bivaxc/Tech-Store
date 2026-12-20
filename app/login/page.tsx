@@ -1,217 +1,95 @@
 "use client";
-import { CustomButton, SectionTitle } from "@/components";
-import { isValidEmailAddressFormat } from "@/lib/utils";
+
+import Link from "next/link";
 import { signIn, useSession } from "next-auth/react";
 import { useRouter, useSearchParams } from "next/navigation";
-import React, { useEffect, useState } from "react";
-import toast from "react-hot-toast";
-import { FcGoogle } from "react-icons/fc";
+import { FormEvent, useEffect, useState } from "react";
+import { FiArrowRight, FiEye, FiEyeOff, FiLock, FiMail, FiCpu } from "react-icons/fi";
 
-const LoginPage = () => {
+export default function LoginPage() {
   const router = useRouter();
   const searchParams = useSearchParams();
+  const { status } = useSession();
   const [error, setError] = useState("");
-  const { data: session, status: sessionStatus } = useSession();
+  const [busy, setBusy] = useState(false);
+  const [showPassword, setShowPassword] = useState(false);
 
   useEffect(() => {
-    // Check if session expired
-    const expired = searchParams.get('expired');
-    if (expired === 'true') {
-      setError("Your session has expired. Please log in again.");
-      toast.error("Your session has expired. Please log in again.");
+    if (status === "authenticated") router.replace("/account");
+    if (searchParams.get("expired") === "true") setError("Your session expired. Please sign in again.");
+  }, [status, router, searchParams]);
+
+  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    setError("");
+    setBusy(true);
+    const form = new FormData(event.currentTarget);
+    const email = String(form.get("email") || "").trim().toLowerCase();
+    const password = String(form.get("password") || "");
+    try {
+      const result = await signIn("credentials", { email, password, redirect: false });
+      if (!result || result.error) {
+        setError("Email or password is incorrect. Please try again.");
+        return;
+      }
+      const requested = searchParams.get("callbackUrl") || "/account";
+      router.replace(requested.startsWith("/") && !requested.startsWith("//") ? requested : "/account");
+    } catch {
+      setError("We could not sign you in. Please try again.");
+    } finally {
+      setBusy(false);
     }
-    
-    // if user has already logged in redirect to home page
-    if (sessionStatus === "authenticated") {
-      router.replace("/");
-    }
-  }, [sessionStatus, router, searchParams]);
-
-  const handleSubmit = async (e: any) => {
-    e.preventDefault();
-    const email = e.target[0].value;
-    const password = e.target[1].value;
-
-    if (!isValidEmailAddressFormat(email)) {
-      setError("Email is invalid");
-      toast.error("Email is invalid");
-      return;
-    }
-
-    if (!password || password.length < 8) {
-      setError("Password is invalid");
-      toast.error("Password is invalid");
-      return;
-    }
-
-    const res = await signIn("credentials", {
-      redirect: false,
-      email,
-      password,
-    });
-
-    if (res?.error) {
-      setError("Invalid email or password");
-      toast.error("Invalid email or password");
-      if (res?.url) router.replace("/");
-    } else {
-      setError("");
-      toast.success("Successful login");
-    }
-  };
-
-  if (sessionStatus === "loading") {
-    return <h1>Loading...</h1>;
   }
+
+  if (status === "loading") return <main className="px-5 py-24 text-center text-slate-500">Loading…</main>;
+
   return (
-    <div className="bg-white">
-      <SectionTitle title="Login" path="Home | Login" />
-      <div className="flex min-h-full flex-1 flex-col justify-center py-12 sm:px-6 lg:px-8 bg-white">
-        <div className="sm:mx-auto sm:w-full sm:max-w-md">
-          <h2 className="mt-6 text-center text-2xl font-normal leading-9 tracking-tight text-gray-900">
-            Sign in to your account
-          </h2>
-        </div>
+    <main className="min-h-[72vh] bg-[#f4faf6] px-5 py-10 sm:py-16">
+      <div className="mx-auto grid max-w-5xl overflow-hidden rounded-[2rem] border border-slate-200 bg-white shadow-xl shadow-slate-900/5 lg:grid-cols-2">
+        <section className="relative hidden min-h-[560px] flex-col justify-between overflow-hidden bg-emerald-600 p-10 text-white lg:flex">
+          <div className="absolute -right-24 -top-24 h-72 w-72 rounded-full bg-emerald-600/20 blur-3xl" />
+          <div className="relative flex items-center gap-2 text-xl font-black tracking-tight">TECH<span className="text-red-500">STORE</span><span className="h-2 w-2 rounded-full bg-emerald-100" /></div>
+          <div className="relative">
+            <div className="mb-5 flex h-14 w-14 items-center justify-center rounded-2xl bg-emerald-100 text-slate-950"><FiCpu size={27} /></div>
+            <p className="text-xs font-black uppercase tracking-[0.25em] text-emerald-700">Build. Create. Connect.</p>
+            <h1 className="mt-4 max-w-sm text-4xl font-black leading-tight">Your next project starts with the right components.</h1>
+            <p className="mt-5 max-w-sm leading-7 text-slate-400">Sign in to manage orders and keep your favourite electronics close.</p>
+          </div>
+          <p className="relative text-xs text-slate-500">Electronics components and maker essentials.</p>
+        </section>
 
-        <div className="mt-5 sm:mx-auto sm:w-full sm:max-w-[480px]">
-          <div className="bg-white px-6 py-12 shadow sm:rounded-lg sm:px-12">
-            <form className="space-y-6" onSubmit={handleSubmit}>
+        <section className="flex items-center px-6 py-10 sm:px-12 lg:px-14">
+          <div className="mx-auto w-full max-w-md">
+            <Link href="/" className="text-sm font-black tracking-tight text-slate-950 lg:hidden">TECH<span className="text-emerald-700">STORE</span></Link>
+            <p className="mt-7 text-xs font-black uppercase tracking-[0.2em] text-emerald-700">Welcome back</p>
+            <h2 className="mt-2 text-3xl font-black tracking-tight text-slate-950">Sign in to your account</h2>
+            <p className="mt-2 text-sm text-slate-500">Use the email and password linked to your account.</p>
+
+            <form onSubmit={handleSubmit} className="mt-8 space-y-5">
               <div>
-                <label
-                  htmlFor="email"
-                  className="block text-sm font-medium leading-6 text-gray-900"
-                >
-                  Email address
-                </label>
-                <div className="mt-2">
-                  <input
-                    id="email"
-                    name="email"
-                    type="email"
-                    autoComplete="email"
-                    required
-                    className="block w-full rounded-md border-0 py-1.5 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-indigo-600 sm:text-sm sm:leading-6"
-                  />
+                <label htmlFor="email" className="mb-2 block text-sm font-bold text-slate-700">Email address</label>
+                <div className="flex items-center gap-3 rounded-xl border border-slate-200 bg-white px-4 focus-within:border-emerald-500 focus-within:ring-4 focus-within:ring-emerald-100">
+                  <FiMail className="shrink-0 text-slate-400" />
+                  <input id="email" name="email" type="email" autoComplete="email" required className="h-12 w-full border-0 bg-transparent text-sm text-slate-950 outline-none ring-0 placeholder:text-slate-400 focus:ring-0" placeholder="you@example.com" />
                 </div>
               </div>
-
               <div>
-                <label
-                  htmlFor="password"
-                  className="block text-sm font-medium leading-6 text-gray-900"
-                >
-                  Password
-                </label>
-                <div className="mt-2">
-                  <input
-                    id="password"
-                    name="password"
-                    type="password"
-                    autoComplete="current-password"
-                    required
-                    className="block w-full rounded-md border-0 py-1.5 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-indigo-600 sm:text-sm sm:leading-6"
-                  />
+                <label htmlFor="password" className="mb-2 block text-sm font-bold text-slate-700">Password</label>
+                <div className="flex items-center gap-3 rounded-xl border border-slate-200 bg-white px-4 focus-within:border-emerald-500 focus-within:ring-4 focus-within:ring-emerald-100">
+                  <FiLock className="shrink-0 text-slate-400" />
+                  <input id="password" name="password" type={showPassword ? "text" : "password"} autoComplete="current-password" required minLength={8} className="h-12 w-full border-0 bg-transparent text-sm text-slate-950 outline-none ring-0 placeholder:text-slate-400 focus:ring-0" placeholder="Enter your password" />
+                  <button type="button" onClick={() => setShowPassword((value) => !value)} aria-label={showPassword ? "Hide password" : "Show password"} className="text-slate-400 hover:text-slate-900">{showPassword ? <FiEyeOff /> : <FiEye />}</button>
                 </div>
               </div>
-
-              <div className="flex items-center justify-between">
-                <div className="flex items-center">
-                  <input
-                    id="remember-me"
-                    name="remember-me"
-                    type="checkbox"
-                    className="h-4 w-4 rounded border-gray-300 text-black focus:ring-black"
-                  />
-                  <label
-                    htmlFor="remember-me"
-                    className="ml-3 block text-sm leading-6 text-gray-900"
-                  >
-                    Remember me
-                  </label>
-                </div>
-
-                <div className="text-sm leading-6">
-                  <a
-                    href="#"
-                    className="font-semibold text-black hover:text-black"
-                  >
-                    Forgot password?
-                  </a>
-                </div>
-              </div>
-
-              <div>
-                <CustomButton
-                  buttonType="submit"
-                  text="Sign in"
-                  paddingX={3}
-                  paddingY={1.5}
-                  customWidth="full"
-                  textSize="sm"
-                />
-              </div>
+              {error && <p role="alert" className="rounded-xl bg-red-50 px-4 py-3 text-sm font-medium text-red-700">{error}</p>}
+              <button type="submit" disabled={busy} className="flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-emerald-600 px-5 text-sm font-black text-white transition hover:bg-emerald-600 disabled:cursor-not-allowed disabled:opacity-60">{busy ? "Signing in…" : "Sign in"} {!busy && <FiArrowRight />}</button>
             </form>
 
-            <div>
-              <div className="relative mt-10">
-                <div
-                  className="absolute inset-0 flex items-center"
-                  aria-hidden="true"
-                >
-                  <div className="w-full border-t border-gray-200" />
-                </div>
-                <div className="relative flex justify-center text-sm font-medium leading-6">
-                  <span className="bg-white px-6 text-gray-900">
-                    Or continue with
-                  </span>
-                </div>
-              </div>
-
-              <div className="mt-6 grid grid-cols-2 gap-4">
-                <button
-                  className="flex w-full items-center border border-gray-300 justify-center gap-3 rounded-md bg-white px-3 py-1.5 text-black focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
-                  onClick={() => {
-                    signIn("google");
-                  }}
-                >
-                  <FcGoogle />
-                  <span className="text-sm font-semibold leading-6">
-                    Google
-                  </span>
-                </button>
-
-                <button
-                  className="flex w-full items-center justify-center gap-3 rounded-md bg-[#24292F] px-3 py-1.5 text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#24292F]"
-                  onClick={() => {
-                    signIn("github");
-                  }}
-                >
-                  <svg
-                    className="h-5 w-5"
-                    aria-hidden="true"
-                    fill="currentColor"
-                    viewBox="0 0 20 20"
-                  >
-                    <path
-                      fillRule="evenodd"
-                      d="M10 0C4.477 0 0 4.484 0 10.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0110 4.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.203 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.942.359.31.678.921.678 1.856 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0020 10.017C20 4.484 15.522 0 10 0z"
-                      clipRule="evenodd"
-                    />
-                  </svg>
-                  <span className="text-sm font-semibold leading-6">
-                    GitHub
-                  </span>
-                </button>
-              </div>
-              <p className="text-red-600 text-center text-[16px] my-4">
-                {error && error}
-              </p>
-            </div>
+            <p className="mt-7 text-center text-sm text-slate-500">New to TECH STORE? <Link href="/register" className="font-black text-slate-950 hover:text-emerald-700">Create an account</Link></p>
+            <Link href="/" className="mt-5 block text-center text-xs font-semibold text-slate-400 hover:text-slate-700">Continue browsing without signing in</Link>
           </div>
-        </div>
+        </section>
       </div>
-    </div>
+    </main>
   );
-};
-
-export default LoginPage;
+}

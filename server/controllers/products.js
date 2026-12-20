@@ -72,7 +72,16 @@ function buildSafeFilterObject(filterArray) {
 const getAllProducts = asyncHandler(async (request, response) => {
   const mode = request.query.mode || "";
   
-  // checking if we are on the admin products page because we don't want to have filtering, sorting and pagination there
+  // Full public catalogue: return every product with its category for category filtering.
+  if (mode === "catalogue") {
+    const catalogue = await prisma.product.findMany({
+      include: { category: { select: { name: true } } },
+      orderBy: { title: "asc" },
+    });
+    return response.json(catalogue);
+  }
+
+  // Admin mode intentionally returns every product without public pagination.
   if(mode === "admin"){
     const adminProducts = await prisma.product.findMany({});
     return response.json(adminProducts);
@@ -191,7 +200,7 @@ const getAllProducts = asyncHandler(async (request, response) => {
 
     if (Object.keys(filterObj).length === 0) {
       products = await prisma.product.findMany({
-        skip: (validatedPage - 1) * 10,
+        skip: (validatedPage - 1) * 12,
         take: 12,
         include: {
           category: {
@@ -206,7 +215,7 @@ const getAllProducts = asyncHandler(async (request, response) => {
       // Security: Handle category filter with proper validation
       if (filterObj.category && filterObj.category.equals) {
         products = await prisma.product.findMany({
-          skip: (validatedPage - 1) * 10,
+          skip: (validatedPage - 1) * 12,
           take: 12,
           include: {
             category: {
@@ -227,7 +236,7 @@ const getAllProducts = asyncHandler(async (request, response) => {
         });
       } else {
         products = await prisma.product.findMany({
-          skip: (validatedPage - 1) * 10,
+          skip: (validatedPage - 1) * 12,
           take: 12,
           include: {
             category: {

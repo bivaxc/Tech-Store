@@ -1,41 +1,37 @@
-// *********************
-// Role of the component: Header component
-// Name of the component: Header.tsx
-// Developer: Aleksandar Kuzmanovic
-// Version: 1.0
-// Component call: <Header />
-// Input parameters: no input parameters
-// Output: Header component
-// *********************
-
 "use client";
+
 import { usePathname } from "next/navigation";
-import React, { useEffect, useState } from "react";
-import HeaderTop from "./HeaderTop";
+import React, { useEffect } from "react";
 import Image from "next/image";
 import SearchInput from "./SearchInput";
 import Link from "next/link";
-import { FaBell } from "react-icons/fa6";
-
-import CartElement from "./CartElement";
 import NotificationBell from "./NotificationBell";
-import HeartElement from "./HeartElement";
 import { signOut, useSession } from "next-auth/react";
 import toast from "react-hot-toast";
 import { useWishlistStore } from "@/app/_zustand/wishlistStore";
 import apiClient from "@/lib/api";
+import StoreNavigation from "./StoreNavigation";
+
+const BrandWordmark = ({ compact = false }: { compact?: boolean }) => (
+  <span
+    className={`inline-flex items-center whitespace-nowrap font-black tracking-[-0.07em] text-slate-950 ${compact ? "text-2xl" : "text-3xl sm:text-4xl"}`}
+    aria-label="TECH STORE"
+  >
+    TECH<span className="ml-1 text-emerald-700">STORE</span>
+    <span className="ml-1.5 mt-0.5 h-2 w-2 self-start rounded-full bg-emerald-500" />
+  </span>
+);
 
 const Header = () => {
-  const { data: session, status } = useSession();
+  const { data: session } = useSession();
   const pathname = usePathname();
-  const { wishlist, setWishlist, wishQuantity } = useWishlistStore();
+  const { wishlist, setWishlist } = useWishlistStore();
 
   const handleLogout = () => {
     setTimeout(() => signOut(), 1000);
     toast.success("Logout successful!");
   };
 
-  // getting all wishlist items by user id
   const getWishlistByUserId = async (id: string) => {
     const response = await apiClient.get(`/api/wishlist/${id}`, {
       cache: "no-store",
@@ -46,28 +42,31 @@ const Header = () => {
       title: string;
       price: number;
       image: string;
-      slug:string
+      slug: string;
       stockAvailabillity: number;
     }[] = [];
 
-    return; // temporary disable wishlist fetching while the issue is being resolved
-    
-    wishlist.map((item: any) => productArray.push({id: item?.product?.id, title: item?.product?.title, price: item?.product?.price, image: item?.product?.mainImage, slug: item?.product?.slug, stockAvailabillity: item?.product?.inStock}));
-    
+    wishlist.map((item: any) =>
+      productArray.push({
+        id: item?.product?.id,
+        title: item?.product?.title,
+        price: item?.product?.price,
+        image: item?.product?.mainImage,
+        slug: item?.product?.slug,
+        stockAvailabillity: item?.product?.inStock,
+      })
+    );
     setWishlist(productArray);
   };
 
-  // getting user by email so I can get his user id
   const getUserByEmail = async () => {
     if (session?.user?.email) {
-      
-      apiClient.get(`/api/users/email/${session?.user?.email}`, {
-        cache: "no-store",
-      })
+      apiClient
+        .get(`/api/users/email/${session?.user?.email}`, {
+          cache: "no-store",
+        })
         .then((response) => response.json())
-        .then((data) => {
-          getWishlistByUserId(data?.id);
-        });
+        .then((data) => getWishlistByUserId(data?.id));
     }
   };
 
@@ -76,57 +75,49 @@ const Header = () => {
   }, [session?.user?.email, wishlist.length]);
 
   return (
-    <header className="bg-white">
-      <HeaderTop />
+    <header className="sticky top-0 z-50 border-b border-emerald-100 bg-white/95 backdrop-blur-xl">
       {pathname.startsWith("/admin") === false && (
-        <div className="h-32 bg-white flex items-center justify-between px-16 max-[1320px]:px-16 max-md:px-6 max-lg:flex-col max-lg:gap-y-7 max-lg:justify-center max-lg:h-60 max-w-screen-2xl mx-auto">
-          <Link href="/">
-            <img src="/logo v1 svg.svg" width={300} height={300} alt="singitronic logo" className="relative right-5 max-[1023px]:w-56" />
-          </Link>
-          <SearchInput />
-          <div className="flex gap-x-10 items-center">
-            <NotificationBell />
-            <HeartElement wishQuantity={wishQuantity} />
-            <CartElement />
+        <div className="mx-auto max-w-screen-2xl bg-white px-4 pb-3 pt-3 sm:px-8 lg:px-12">
+          <div className="flex items-center justify-between gap-3">
+            <div className="flex min-w-0 items-center gap-3">
+              <StoreNavigation />
+              <Link href="/" className="shrink-0" aria-label="TECH STORE home">
+                <BrandWordmark compact />
+              </Link>
+            </div>
+            <div className="flex shrink-0 items-center">
+              <NotificationBell />
+            </div>
+          </div>
+          <div className="mt-2 w-full max-w-xs">
+            <SearchInput />
           </div>
         </div>
       )}
       {pathname.startsWith("/admin") === true && (
-        <div className="flex justify-between h-32 bg-white items-center px-16 max-[1320px]:px-10  max-w-screen-2xl mx-auto max-[400px]:px-5">
-          <Link href="/">
-            <Image
-              src="/logo v1.png"
-              width={130}
-              height={130}
-              alt="singitronic logo"
-              className="w-56 h-auto"
-            />
+        <div className="mx-auto flex max-w-screen-2xl items-center justify-between px-5 py-6 sm:px-8 lg:px-12">
+          <Link href="/" aria-label="TECH STORE home">
+            <BrandWordmark compact />
           </Link>
-          <div className="flex gap-x-5 items-center">
+          <div className="flex items-center gap-x-5">
             <NotificationBell />
             <div className="dropdown dropdown-end">
               <div tabIndex={0} role="button" className="w-10">
                 <Image
                   src="/randomuser.jpg"
-                  alt="random profile photo"
+                  alt="Account profile"
                   width={30}
                   height={30}
-                  className="w-full h-full rounded-full"
+                  className="h-full w-full rounded-full"
                 />
               </div>
               <ul
                 tabIndex={0}
-                className="dropdown-content z-[1] menu p-2 shadow bg-base-100 rounded-box w-52"
+                className="dropdown-content z-[1] menu w-52 rounded-box bg-base-100 p-2 shadow"
               >
-                <li>
-                  <Link href="/admin">Dashboard</Link>
-                </li>
-                <li>
-                  <a>Profile</a>
-                </li>
-                <li onClick={handleLogout}>
-                  <a href="#">Logout</a>
-                </li>
+                <li><Link href="/admin">Dashboard</Link></li>
+                <li><Link href="/account">Profile</Link></li>
+                <li onClick={handleLogout}><a href="#">Logout</a></li>
               </ul>
             </div>
           </div>
