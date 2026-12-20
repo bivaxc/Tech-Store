@@ -13,6 +13,8 @@ import { signOut, useSession } from "next-auth/react";
 import toast from "react-hot-toast";
 import { useWishlistStore } from "@/app/_zustand/wishlistStore";
 import apiClient from "@/lib/api";
+import StoreNavigation from "./StoreNavigation";
+import { FiUser } from "react-icons/fi";
 
 const BrandWordmark = ({ compact = false }: { compact?: boolean }) => (
   <span
@@ -87,6 +89,7 @@ const Header = () => {
           </Link>
           <SearchInput />
           <div className="flex items-center gap-x-5 sm:gap-x-7">
+            <Link href={session ? "/profile" : "/login"} aria-label="Account" className="hidden items-center gap-2 text-sm font-semibold text-slate-700 transition hover:text-red-600 sm:flex"><FiUser className="h-5 w-5" /> <span>Account</span></Link>
             <NotificationBell />
             <HeartElement wishQuantity={wishQuantity} />
             <CartElement />
@@ -122,6 +125,7 @@ const Header = () => {
           </div>
         </div>
       )}
+      <StoreNavigation />
     </header>
   );
 };
