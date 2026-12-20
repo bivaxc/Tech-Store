@@ -20,7 +20,7 @@ const StoreNavigation = () => {
     { href: "/shop", label: "Shop", Icon: FiGrid },
     { href: "/wishlist", label: "Wishlist", Icon: FiHeart, count: wishQuantity },
     { href: "/cart", label: "Cart", Icon: FiShoppingCart, count: allQuantity },
-    { href: session ? "/" : "/login", label: "Account", Icon: FiUser },
+    { href: "/account", label: "Account", Icon: FiUser },
   ];
 
   return (
