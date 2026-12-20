@@ -9,8 +9,26 @@ a,button,input{-webkit-tap-highlight-color:transparent}
 a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid rgba(22,134,91,.25);outline-offset:3px}
 .range{--range-shdw:#16865b}
 .checkbox:checked,.checkbox[checked=true],.checkbox[aria-checked=true]{background-color:#16865b;border-color:#16865b}
+
+/* Consistent, soft corners and tactile transitions across the storefront. */
+button,.btn,.input,.select,.textarea{border-radius:14px}
+.card,.dropdown-content,.modal-box{border-radius:20px}
+a,button,[role=button]{transition-property:color,background-color,border-color,box-shadow,transform;transition-duration:220ms;transition-timing-function:cubic-bezier(.2,.7,.2,1)}
+button:active,.btn:active,[role=button]:active{transform:scale(.97)}
+input,textarea,select{transition:border-color 180ms ease,box-shadow 180ms ease}
+input:focus,textarea:focus,select:focus{box-shadow:0 0 0 4px rgba(22,134,91,.09)}
+img{transition:transform 450ms cubic-bezier(.2,.7,.2,1)}
+
 @keyframes fade-up{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
-@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
-.animate-fade-up{animation:fade-up 700ms ease-out both}.animate-float{animation:float 5s ease-in-out infinite}
+@keyframes fade-in{from{opacity:0}to{opacity:1}}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+@keyframes shimmer{0%{background-position:150% 0}100%{background-position:-150% 0}}
+@keyframes spin{to{transform:rotate(360deg)}}
+.animate-fade-up{animation:fade-up 650ms cubic-bezier(.2,.7,.2,1) both}
+.animate-fade-in{animation:fade-in 450ms ease-out both}
+.animate-float{animation:float 5s ease-in-out infinite}
+.animate-shimmer{background:linear-gradient(100deg,#edf4ef 25%,#f8fbf9 45%,#edf4ef 65%);background-size:200% 100%;animation:shimmer 1.5s ease-in-out infinite}
+.menu-enter{transform-origin:top left;animation:menu-enter 180ms cubic-bezier(.2,.7,.2,1) both}
+@keyframes menu-enter{from{opacity:0;transform:translateY(-7px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 @media(max-width:767px){body{padding-bottom:calc(68px + env(safe-area-inset-bottom))}}
