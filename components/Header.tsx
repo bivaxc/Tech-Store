@@ -2,7 +2,6 @@
 
 import { usePathname } from "next/navigation";
 import React, { useEffect } from "react";
-import HeaderTop from "./HeaderTop";
 import Image from "next/image";
 import SearchInput from "./SearchInput";
 import Link from "next/link";
@@ -81,7 +80,6 @@ const Header = () => {
 
   return (
     <header className="bg-white">
-      <HeaderTop />
       {pathname.startsWith("/admin") === false && (
         <div className="mx-auto flex max-w-screen-2xl flex-wrap items-center justify-between gap-4 bg-white px-5 py-5 sm:px-8 lg:flex-nowrap lg:px-12 lg:py-6">
           <Link href="/" className="shrink-0" aria-label="TECH STORE home">
