@@ -1,5 +1,6 @@
 import { navigation } from "@/lib/utils";
 import React from "react";
+import Link from "next/link";
 
 const Footer = () => {
   return (
@@ -8,7 +9,7 @@ const Footer = () => {
         <h2 id="footer-heading" className="sr-only">Footer</h2>
         <div className="xl:grid xl:grid-cols-3 xl:gap-8">
           <div>
-            <a href="/" className="inline-flex items-center whitespace-nowrap text-3xl font-black tracking-[-0.07em] text-slate-950" aria-label="TECH STORE home">
+            <Link href="/" className="inline-flex items-center whitespace-nowrap text-3xl font-black tracking-[-0.07em] text-slate-950" aria-label="TECH STORE home">
               TECH<span className="ml-1 text-red-600">STORE</span>
               <span className="ml-1.5 mt-0.5 h-2 w-2 self-start rounded-full bg-yellow-400" />
             </a>
