@@ -35,7 +35,7 @@ const categories = [
 ];
 
 const CategoryMenu = () => (
-  <section className="bg-gradient-to-b from-white to-[#f1faf4] px-4 py-10 sm:px-8 sm:py-14 lg:px-12">
+  <section className="animate-fade-up bg-gradient-to-b from-white to-[#f1faf4] px-4 py-10 sm:px-8 sm:py-14 lg:px-12">
     <div className="mx-auto max-w-screen-2xl">
       <div className="mb-6 flex items-end justify-between gap-4">
         <div>
@@ -53,7 +53,7 @@ const CategoryMenu = () => (
           <Link
             key={category.title}
             href="/shop"
-            className="group overflow-hidden rounded-2xl border border-emerald-100 bg-white shadow-sm transition duration-300 hover:-translate-y-1 hover:border-emerald-300 hover:shadow-lg hover:shadow-emerald-900/10"
+            className="group animate-fade-up overflow-hidden rounded-2xl border border-emerald-100 bg-white shadow-sm transition duration-300 hover:-translate-y-1 hover:border-emerald-300 hover:shadow-lg hover:shadow-emerald-900/10"
           >
             <div className="flex aspect-[4/3] items-center justify-center overflow-hidden bg-[#f2f8f4] p-3 sm:p-4">
               {/* eslint-disable-next-line @next/next/no-img-element */}
