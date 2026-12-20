@@ -4,7 +4,7 @@ import { useProductStore } from "@/app/_zustand/store";
 import toast from "react-hot-toast";
 import Image from "next/image"
 import Link from "next/link";
-import { FaCheck, FaCircleQuestion, FaClock, FaXmark } from "react-icons/fa6";
+import { FaCheck, FaClock, FaXmark } from "react-icons/fa6";
 import QuantityInputCart from "@/components/QuantityInputCart";
 import { sanitize } from "@/lib/sanitize";
 import { formatUGX } from "@/lib/utils";
