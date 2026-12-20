@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
@@ -20,6 +20,23 @@ const StoreNavigation = () => {
   const [open, setOpen] = useState(false);
   const { allQuantity } = useProductStore();
   const { wishQuantity } = useWishlistStore();
+
+  useEffect(() => {
+    if (!open) return;
+
+    const closeOnScroll = () => setOpen(false);
+    const closeOnEscape = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setOpen(false);
+    };
+
+    window.addEventListener("scroll", closeOnScroll, { passive: true });
+    window.addEventListener("keydown", closeOnEscape);
+
+    return () => {
+      window.removeEventListener("scroll", closeOnScroll);
+      window.removeEventListener("keydown", closeOnEscape);
+    };
+  }, [open]);
 
   if (pathname.startsWith("/admin")) return null;
 
