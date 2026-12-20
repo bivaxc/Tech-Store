@@ -86,7 +86,7 @@ const Header = () => {
           </Link>
           <SearchInput />
           <div className="flex items-center gap-x-5 sm:gap-x-7">
-            <Link href={session ? "/" : "/login"} aria-label="Account" className="hidden items-center gap-2 text-sm font-semibold text-slate-700 transition hover:text-red-600 sm:flex"><FiUser className="h-5 w-5" /> <span>Account</span></Link>
+            <Link href="/account" aria-label="Account" className="hidden items-center gap-2 text-sm font-semibold text-slate-700 transition hover:text-red-600 sm:flex"><FiUser className="h-5 w-5" /> <span>Account</span></Link>
             <NotificationBell />
             <HeartElement wishQuantity={wishQuantity} />
             <CartElement />
@@ -115,7 +115,7 @@ const Header = () => {
                 className="dropdown-content z-[1] menu w-52 rounded-box bg-base-100 p-2 shadow"
               >
                 <li><Link href="/admin">Dashboard</Link></li>
-                <li><a>Profile</a></li>
+                <li><Link href="/account">Profile</Link></li>
                 <li onClick={handleLogout}><a href="#">Logout</a></li>
               </ul>
             </div>
