@@ -14,6 +14,7 @@ const orderProductRouter = require('./routes/customer_order_product');
 const notificationsRouter = require('./routes/notifications');
 const merchantRouter = require('./routes/merchant'); // Add this line
 const bulkUploadRouter = require('./routes/bulkUpload');
+const productReviewsRouter = require("./routes/productReviews");
 var cors = require("cors");
 
 // Import logging middleware
@@ -116,6 +117,7 @@ app.use("/api/users/email", authLimiter); // For login attempts via email lookup
 
 
 app.use("/api/products", productsRouter);
+app.use("/api/reviews", productReviewsRouter);
 app.use("/api/categories", categoryRouter);
 app.use("/api/images", productImagesRouter);
 app.use("/api/main-image", mainImageRouter);
