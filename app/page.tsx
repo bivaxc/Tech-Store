@@ -1,4 +1,4 @@
-import HomeMarketplace from "@/components/HomeMarketplace";
+import MarketplaceHome from "@/components/MarketplaceHome";
 import apiClient from "@/lib/api";
 
 export default async function Home() {
@@ -13,5 +13,5 @@ export default async function Home() {
     console.error("Homepage catalogue error:", error);
   }
 
-  return <HomeMarketplace products={products} />;
+  return <MarketplaceHome products={products} />;
 }
