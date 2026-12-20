@@ -18,7 +18,7 @@ export default function WishlistPage() {
   const addToCart = useProductStore((state) => state.addToCart);
 
   const moveToCart = (product: ProductInWishlist) => {
-    addToCart({ id: product.id, title: product.title, price: product.price, image: product.mainImage, amount: 1 });
+    addToCart({ id: product.id, title: product.title, price: product.price, image: product.image, amount: 1 });
     removeFromWishlist(product.id);
     toast.success("Moved to cart");
   };
