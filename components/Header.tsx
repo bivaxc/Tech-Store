@@ -20,8 +20,8 @@ const BrandWordmark = ({ compact = false }: { compact?: boolean }) => (
     className={`inline-flex items-center whitespace-nowrap font-black tracking-[-0.07em] text-slate-950 ${compact ? "text-2xl" : "text-3xl sm:text-4xl"}`}
     aria-label="TECH STORE"
   >
-    TECH<span className="ml-1 text-red-600">STORE</span>
-    <span className="ml-1.5 mt-0.5 h-2 w-2 self-start rounded-full bg-yellow-400" />
+    TECH<span className="ml-1 text-emerald-700">STORE</span>
+    <span className="ml-1.5 mt-0.5 h-2 w-2 self-start rounded-full bg-emerald-100" />
   </span>
 );
 
@@ -86,7 +86,7 @@ const Header = () => {
           </Link>
           <SearchInput />
           <div className="flex items-center gap-x-5 sm:gap-x-7">
-            <Link href="/account" aria-label="Account" className="hidden items-center gap-2 text-sm font-semibold text-slate-700 transition hover:text-red-600 sm:flex"><FiUser className="h-5 w-5" /> <span>Account</span></Link>
+            <Link href="/account" aria-label="Account" className="hidden items-center gap-2 text-sm font-semibold text-slate-700 transition hover:text-emerald-700 sm:flex"><FiUser className="h-5 w-5" /> <span>Account</span></Link>
             <NotificationBell />
             <HeartElement wishQuantity={wishQuantity} />
             <CartElement />
