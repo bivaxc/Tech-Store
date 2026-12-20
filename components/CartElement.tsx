@@ -1,31 +1,5 @@
-// *********************
-// Role of the component: Cart icon and quantity that will be located in the header
-// Name of the component: CartElement.tsx
-// Developer: Aleksandar Kuzmanovic
-// Version: 1.0
-// Component call: <CartElement />
-// Input parameters: no input parameters
-// Output: Cart icon and quantity
-// *********************
-
 "use client";
-import Link from 'next/link'
-import React from 'react'
-import { FaCartShopping } from 'react-icons/fa6'
+import Link from "next/link";
+import { FiShoppingCart } from "react-icons/fi";
 import { useProductStore } from "@/app/_zustand/store";
-
-const CartElement = () => {
-    const { allQuantity } = useProductStore();
-  return (
-    <div className="relative">
-            <Link href="/cart">
-              <FaCartShopping className="text-2xl text-black" />
-              <span className="block w-6 h-6 bg-blue-600 text-white rounded-full flex justify-center items-center absolute top-[-17px] right-[-22px]">
-                { allQuantity }
-              </span>
-            </Link>
-          </div>
-  )
-}
-
-export default CartElement
+export default function CartElement(){const {allQuantity}=useProductStore();return <Link href="/cart" aria-label={`Shopping cart, ${allQuantity} items`} className="relative inline-flex h-10 w-10 items-center justify-center rounded-xl text-slate-700 transition hover:bg-emerald-50 hover:text-emerald-700"><FiShoppingCart className="h-5 w-5"/>{allQuantity>0&&<span className="absolute -right-1 -top-1 flex h-5 min-w-5 items-center justify-center rounded-full bg-emerald-600 px-1 text-[10px] font-bold text-white">{allQuantity>99?"99+":allQuantity}</span>}</Link>}
