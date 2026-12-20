@@ -81,3 +81,12 @@ img{transition:transform 450ms cubic-bezier(.2,.7,.2,1)}
     min-height:calc(100dvh - 132px - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px));
   }
 }
+
+
+/* TECH STORE marketplace home palette and phone-first spacing. */
+@media(max-width:767px){
+  .mobile-tabbar{border-top:1px solid #ededee!important;box-shadow:0 -4px 18px rgba(0,0,0,.055)!important}
+  .mobile-tabbar a{min-height:52px}
+  .mobile-tabbar a[aria-current="page"]{color:#f68b1e!important}
+  .marketplace-home{background:#fff!important}
+}
