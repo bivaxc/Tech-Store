@@ -32,3 +32,13 @@ img{transition:transform 450ms cubic-bezier(.2,.7,.2,1)}
 @keyframes menu-enter{from{opacity:0;transform:translateY(-7px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 @media(max-width:767px){body{padding-bottom:calc(68px + env(safe-area-inset-bottom))}}
+
+
+/* Native-app feel on phones: persistent bottom tabs and safe-area spacing. */
+.mobile-tabbar{padding-bottom:0;box-shadow:0 -8px 28px rgba(15,23,42,.07)}
+@media(max-width:767px){
+  html,body{overscroll-behavior-y:contain}
+  body{padding-bottom:calc(78px + env(safe-area-inset-bottom))}
+  main{scroll-margin-top:76px}
+  header{box-shadow:0 3px 16px rgba(15,23,42,.035)}
+}
