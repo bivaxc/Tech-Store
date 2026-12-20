@@ -1,7 +1,7 @@
 {
   "appId": "com.techstore.app",
   "appName": "TECH STORE",
-  "webDir": "out",
+  "webDir": "android-web",
   "server": {
     "url": "https://tech-store-web-w0de.onrender.com",
     "cleartext": false,
