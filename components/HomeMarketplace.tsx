@@ -19,7 +19,7 @@ const categories: StoreCategory[] = [
 
 export default function HomeMarketplace({ products }: { products: StoreProduct[] }) {
   return (
-    <main className="min-h-screen bg-white pb-5 text-[#282828]">
+    <main className="marketplace-home min-h-screen bg-white pb-5 text-[#282828]">
       <div className="mx-auto max-w-[520px] space-y-6 px-4 pb-6 pt-3 md:max-w-6xl md:px-8">
         <div className="sticky top-[72px] z-30 -mx-4 bg-white px-4 py-2 md:static md:mx-0 md:px-0">
           <SearchBar />
