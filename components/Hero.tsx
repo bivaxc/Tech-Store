@@ -22,7 +22,7 @@ const Hero = () => (
         <div className="absolute inset-8 rounded-full bg-yellow-300/10 blur-3xl"/>
         <div className="relative overflow-hidden rounded-[2rem] border border-white/10 bg-white/[.06] p-4 shadow-2xl sm:p-7">
           <div className="mb-4 flex items-center justify-between px-2">
-            <span className="text-xs font-bold uppercase tracking-[.18em] text-slate-300">The maker's collection</span>
+            <span className="text-xs font-bold uppercase tracking-[.18em] text-slate-300">The maker&apos;s collection</span>
             <span className="rounded-full bg-red-500/15 px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-red-200">TECH STORE</span>
           </div>
           <div className="relative flex h-[260px] items-center justify-center overflow-hidden rounded-2xl bg-gradient-to-br from-slate-100 to-slate-300 sm:h-[340px]">
