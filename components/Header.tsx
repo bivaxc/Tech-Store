@@ -81,12 +81,12 @@ const Header = () => {
     <header className="bg-white">
       <HeaderTop />
       {pathname.startsWith("/admin") === false && (
-        <div className="mx-auto flex h-32 max-w-screen-2xl items-center justify-between bg-white px-16 max-[1320px]:px-16 max-md:px-6 max-lg:h-60 max-lg:flex-col max-lg:justify-center max-lg:gap-y-7">
+        <div className="mx-auto flex max-w-screen-2xl flex-wrap items-center justify-between gap-4 bg-white px-5 py-5 sm:px-8 lg:flex-nowrap lg:px-12 lg:py-6">
           <Link href="/" className="shrink-0" aria-label="TECH STORE home">
-            <BrandWordmark />
+            <BrandWordmark compact />
           </Link>
           <SearchInput />
-          <div className="flex items-center gap-x-10">
+          <div className="flex items-center gap-x-5 sm:gap-x-7">
             <NotificationBell />
             <HeartElement wishQuantity={wishQuantity} />
             <CartElement />
@@ -94,7 +94,7 @@ const Header = () => {
         </div>
       )}
       {pathname.startsWith("/admin") === true && (
-        <div className="mx-auto flex h-32 max-w-screen-2xl items-center justify-between bg-white px-16 max-[1320px]:px-10 max-[400px]:px-5">
+        <div className="mx-auto flex max-w-screen-2xl items-center justify-between px-5 py-6 sm:px-8 lg:px-12">
           <Link href="/" aria-label="TECH STORE home">
             <BrandWordmark compact />
           </Link>
