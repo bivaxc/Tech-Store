@@ -3,6 +3,7 @@ import ProductItem from "./ProductItem";
 import apiClient from "@/lib/api";
 import Link from "next/link";
 import { FiArrowRight, FiPackage } from "react-icons/fi";
+import EstimatedCatalogue from "./EstimatedCatalogue";
 
 const ProductsSection = async () => {
   let products = [];
@@ -37,11 +38,7 @@ const ProductsSection = async () => {
             ))}
           </div>
         ) : (
-          <div className="rounded-2xl border border-dashed border-slate-300 bg-slate-50 px-6 py-14 text-center">
-            <FiPackage className="mx-auto text-3xl text-slate-400" />
-            <p className="mt-3 font-semibold text-slate-800">Products are being prepared</p>
-            <p className="mt-1 text-sm text-slate-500">Please check back soon.</p>
-          </div>
+          <EstimatedCatalogue />
         )}
       </div>
     </section>
