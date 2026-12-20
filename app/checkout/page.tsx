@@ -369,7 +369,7 @@ const CheckoutPage = () => {
                 <li key={product?.id} className="flex items-start space-x-4 py-6">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
-                    src={product?.image ? (/^https?:\\/\\//i.test(product.image) || product.image.startsWith("/") ? product.image : `/${product.image}`) : "/product_placeholder.jpg"}
+                    src={product?.image ? ((product.image.startsWith("https://") || product.image.startsWith("http://")) || product.image.startsWith("/") ? product.image : `/${product.image}`) : "/product_placeholder.jpg"}
                     alt={product?.title}
                     width={80}
                     height={80}
