@@ -41,7 +41,7 @@ const ProductItem = ({ product }: { product: Product; color: string }) => {
   return (
     <article className="group flex min-w-0 flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition duration-300 hover:-translate-y-1 hover:border-emerald-200 hover:shadow-xl hover:shadow-emerald-900/10">
       <div className="relative">
-        <Link href={`/product/${product.slug}`} className="relative flex h-44 items-center justify-center overflow-hidden bg-slate-50 p-4 sm:h-60">
+        <Link href={`/product/${product.slug}`} className="relative flex h-36 items-center justify-center overflow-hidden bg-slate-50 p-4 sm:h-60">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src={getImageSrc(product.mainImage)} className="h-full w-full object-contain transition duration-500 group-hover:scale-105" alt={sanitize(product?.title) || "Product image"} loading="lazy" />
           <span className="absolute right-3 top-3 rounded-full bg-white/90 p-2 text-slate-700 shadow-sm"><FiArrowUpRight /></span>
