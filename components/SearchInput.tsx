@@ -27,15 +27,15 @@ const SearchInput = () => {
   };
 
   return (
-    <form className="order-3 flex w-full justify-center lg:order-none lg:max-w-sm" onSubmit={searchProducts}>
+    <form className="order-3 flex w-full justify-center overflow-hidden rounded-2xl border border-emerald-100 bg-white shadow-sm transition focus-within:border-emerald-300 focus-within:shadow-md lg:order-none lg:max-w-sm" onSubmit={searchProducts}>
       <input
         type="text"
         value={searchInput}
         onChange={(e) => setSearchInput(e.target.value)}
         placeholder="Search components, sensors, boards, accessories..."
-        className="input input-bordered h-10 min-h-10 w-full rounded-r-none border-slate-200 bg-slate-50 text-xs outline-none focus:border-emerald-300 focus:outline-none" 
+        className="input h-10 min-h-10 w-full rounded-none border-0 bg-slate-50 text-xs outline-none focus:border-0 focus:outline-none focus:ring-0" 
       />
-      <button type="submit" className="btn h-10 min-h-10 rounded-l-none rounded-r-xl border-0 bg-emerald-600 px-3 text-xs text-white hover:bg-emerald-600" >
+      <button type="submit" className="btn h-10 min-h-10 rounded-none border-0 bg-emerald-600 px-4 text-xs text-white hover:bg-emerald-700" >
         Search
       </button>
     </form>
