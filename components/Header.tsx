@@ -1,7 +1,7 @@
 "use client";
 
 import { usePathname } from "next/navigation";
-import React, { useEffect } from "react";
+import React, { useEffect, useState } from "react";
 import Image from "next/image";
 import SearchInput from "./SearchInput";
 import Link from "next/link";
@@ -24,6 +24,7 @@ const BrandWordmark = ({ compact = false }: { compact?: boolean }) => (
 
 const Header = () => {
   const { data: session } = useSession();
+  const [searchOpen, setSearchOpen] = useState(false);
   const pathname = usePathname();
   const { wishlist, setWishlist } = useWishlistStore();
 
@@ -77,21 +78,23 @@ const Header = () => {
   return (
     <header className="sticky top-0 z-50 border-b border-emerald-100 bg-white/95 backdrop-blur-xl">
       {pathname.startsWith("/admin") === false && (
-        <div className="mx-auto max-w-screen-2xl bg-white px-4 pb-3 pt-3 sm:px-8 lg:px-12">
-          <div className="flex items-center justify-between gap-3">
-            <div className="flex min-w-0 items-center gap-3">
+        <div className="mx-auto max-w-screen-2xl bg-white px-3 py-3 sm:px-8 lg:px-12">
+          <div className="flex min-h-10 items-center justify-between gap-3">
+            <div className="flex min-w-0 items-center gap-2.5">
               <StoreNavigation />
               <Link href="/" className="shrink-0" aria-label="TECH STORE home">
                 <BrandWordmark compact />
               </Link>
             </div>
-            <div className="flex shrink-0 items-center">
+            <div className="flex shrink-0 items-center gap-3">
+              <button type="button" aria-label={searchOpen ? "Close search" : "Open search"} onClick={() => setSearchOpen((open) => !open)} className="flex h-10 w-10 items-center justify-center rounded-full text-slate-600 hover:bg-emerald-50 md:hidden">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="h-5 w-5"><circle cx="11" cy="11" r="7" /><path d="m20 20-4-4" /></svg>
+              </button>
               <NotificationBell />
             </div>
           </div>
-          <div className="mt-3 w-full">
-            <SearchInput />
-          </div>
+          <div className={(searchOpen ? "block" : "hidden") + " mt-3 md:hidden"}><SearchInput /></div>
+          <div className="hidden md:block md:mt-3 md:w-full"><SearchInput /></div>
         </div>
       )}
       {pathname.startsWith("/admin") === true && (
