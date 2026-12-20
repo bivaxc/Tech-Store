@@ -1,8 +1,4 @@
 const express = require("express");
-const path = require('path');
-// Load env from server/.env then fallback to project root .env
-require('dotenv').config({ path: path.join(__dirname, '.env') });
-require('dotenv').config({ path: path.join(__dirname, '..', '.env') });
 const bcrypt = require('bcryptjs');
 const fileUpload = require("express-fileupload");
 const productsRouter = require("./routes/products");
