@@ -27,6 +27,8 @@ const CheckoutPage = () => {
   
   const [isSubmitting, setIsSubmitting] = useState(false);
   const { products, total, clearCart } = useProductStore();
+  const shippingFee = products.length > 0 ? 10000 : 0;
+  const orderTotal = total + shippingFee;
   const router = useRouter();
 
   // Add validation functions that match server requirements
@@ -157,7 +159,7 @@ const CheckoutPage = () => {
         apartment: checkoutForm.apartment.trim(),
         postalCode: checkoutForm.postalCode.trim(),
         status: "pending",
-        total: total,
+        total: orderTotal,
         city: checkoutForm.city.trim(),
         country: checkoutForm.country.trim(),
         orderNotice: checkoutForm.orderNotice.trim(),
@@ -390,17 +392,17 @@ const CheckoutPage = () => {
                 <dd>{formatUGX(total)}</dd>
               </div>
               <div className="flex items-center justify-between">
-                <dt className="text-gray-600">Delivery</dt>
-                <dd>Confirmed after order</dd>
+                <dt className="text-gray-600">Standard shipping</dt>
+                <dd>{formatUGX(shippingFee)}</dd>
               </div>
               <div className="flex items-center justify-between">
                 <dt className="text-gray-600">Taxes</dt>
-                <dd>Included in listed prices</dd>
+                <dd>Included</dd>
               </div>
               <div className="flex items-center justify-between border-t border-gray-200 pt-6">
                 <dt className="text-base">Total</dt>
                 <dd className="text-base">
-                  ${total === 0 ? 0 : Math.round(total + total / 5 + 5)}
+                  {formatUGX(orderTotal)}
                 </dd>
               </div>
             </dl>
