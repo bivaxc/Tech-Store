@@ -49,7 +49,6 @@ const Header = () => {
       stockAvailabillity: number;
     }[] = [];
 
-    return;
     wishlist.map((item: any) =>
       productArray.push({
         id: item?.product?.id,
@@ -79,7 +78,7 @@ const Header = () => {
   }, [session?.user?.email, wishlist.length]);
 
   return (
-    <header className="bg-white">
+    <header className="sticky top-0 z-50 border-b border-slate-100 bg-white/95 backdrop-blur-xl">
       {pathname.startsWith("/admin") === false && (
         <div className="mx-auto flex max-w-screen-2xl flex-wrap items-center justify-between gap-4 bg-white px-5 py-5 sm:px-8 lg:flex-nowrap lg:px-12 lg:py-6">
           <Link href="/" className="shrink-0" aria-label="TECH STORE home">
