@@ -45,7 +45,7 @@ export default function WishlistPage() {
               <article key={product.id} className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
                 <Link href={`/product/${product.slug}`} className="flex h-48 items-center justify-center bg-slate-50 p-5">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={imageSrc(product.mainImage)} alt={product.title} className="h-full w-full object-contain" loading="lazy" />
+                  <img src={imageSrc(product.image)} alt={product.title} className="h-full w-full object-contain" loading="lazy" />
                 </Link>
                 <div className="p-4">
                   <Link href={`/product/${product.slug}`} className="line-clamp-2 font-bold text-slate-900 hover:text-emerald-700">{product.title}</Link>
