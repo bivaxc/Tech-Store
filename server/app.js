@@ -41,6 +41,7 @@ const {
 } = require('./utills/errorHandler');
 
 const app = express();
+const prisma = require("./utills/db");
 
 // Trust proxy for accurate IP addresses
 app.set('trust proxy', 1);
@@ -129,13 +130,25 @@ app.use("/api/merchants", merchantRouter);
 app.use("/api/bulk-upload", bulkUploadRouter);
 
 // Health check endpoint (no rate limiting)
-app.get('/health', (req, res) => {
-  res.status(200).json({ 
-    status: 'OK', 
-    timestamp: new Date().toISOString(),
-    rateLimiting: 'enabled',
-    requestId: req.reqId
-  });
+app.get('/health', async (req, res) => {
+  try {
+    await prisma.$queryRaw`SELECT 1`;
+    return res.status(200).json({
+      status: 'OK',
+      database: 'connected',
+      timestamp: new Date().toISOString(),
+      rateLimiting: 'enabled',
+      requestId: req.reqId
+    });
+  } catch (error) {
+    console.error('Health check database failure:', error);
+    return res.status(503).json({
+      status: 'DEGRADED',
+      database: 'unavailable',
+      timestamp: new Date().toISOString(),
+      requestId: req.reqId
+    });
+  }
 });
 
 // Rate limit info endpoint
