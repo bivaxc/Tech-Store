@@ -1,7 +1,6 @@
 "use client";
 import { SectionTitle } from "@/components";
 import { useProductStore } from "../_zustand/store";
-import Image from "next/image";
 import { useEffect, useState } from "react";
 import { useSession } from "next-auth/react";
 import toast from "react-hot-toast";
@@ -368,12 +367,13 @@ const CheckoutPage = () => {
             >
               {products.map((product) => (
                 <li key={product?.id} className="flex items-start space-x-4 py-6">
-                  <Image
-                    src={product?.image ? `/${product?.image}` : "/product_placeholder.jpg"}
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={product?.image ? (/^https?:\\/\\//i.test(product.image) || product.image.startsWith("/") ? product.image : `/${product.image}`) : "/product_placeholder.jpg"}
                     alt={product?.title}
                     width={80}
                     height={80}
-                    className="h-20 w-20 flex-none rounded-md object-cover object-center"
+                    className="h-20 w-20 flex-none rounded-md object-contain object-center"
                   />
                   <div className="flex-auto space-y-1">
                     <h3>{product?.title}</h3>
