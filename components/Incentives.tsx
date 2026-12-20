@@ -1,10 +1,10 @@
 import React from "react";
-import { FiHeadphones, FiShieldCheck, FiTruck } from "react-icons/fi";
+import { FiHeadphones, FiShield, FiTruck } from "react-icons/fi";
 
 const benefits = [
   { title: "Convenient delivery", description: "Delivery arrangements that work for your location.", Icon: FiTruck },
   { title: "Helpful support", description: "Get assistance when choosing the right tech.", Icon: FiHeadphones },
-  { title: "Simple shopping", description: "Clear product information and straightforward ordering.", Icon: FiShieldCheck },
+  { title: "Simple shopping", description: "Clear product information and straightforward ordering.", Icon: FiShield },
 ];
 
 const Incentives = () => (
