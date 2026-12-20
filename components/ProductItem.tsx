@@ -25,11 +25,11 @@ const ProductItem = ({
         <span className="absolute right-3 top-3 rounded-full bg-white/90 p-2 text-slate-700 shadow-sm"><FiArrowUpRight /></span>
       </Link>
       <div className="flex flex-1 flex-col p-3 sm:p-4">
-        <Link href={`/product/${product.slug}`} className="line-clamp-2 min-h-10 text-sm font-semibold leading-5 text-slate-800 transition hover:text-red-600 sm:text-base">
+        <Link href={`/product/${product.slug}`} className="line-clamp-2 min-h-10 text-sm font-semibold leading-5 text-slate-800 transition hover:text-emerald-700 sm:text-base">
           {sanitize(product.title)}
         </Link>
         <p className="mt-3 text-base font-extrabold tracking-tight text-slate-950 sm:text-lg">{formatUGX(product.price)}</p>
-        <Link href={`/product/${product.slug}`} className="mt-4 inline-flex items-center justify-center gap-2 rounded-xl bg-slate-950 px-3 py-2.5 text-xs font-bold text-white transition hover:bg-red-600 sm:text-sm">
+        <Link href={`/product/${product.slug}`} className="mt-4 inline-flex items-center justify-center gap-2 rounded-xl bg-emerald-600 px-3 py-2.5 text-xs font-bold text-white transition hover:bg-emerald-600 sm:text-sm">
           <FiShoppingBag /> View product
         </Link>
       </div>
