@@ -18,6 +18,7 @@ const categories = [
 ];
 
 const Hero = () => (
+  <>
   <section className="md:hidden px-4 pb-5 pt-4">
     <div className="mb-4">
       <p className="text-xs font-semibold uppercase tracking-wider text-emerald-700">Your tech marketplace</p>
@@ -139,6 +140,7 @@ const Hero = () => (
       </div>
     </div>
   </section>
+  </>
 );
 
 export default Hero;
