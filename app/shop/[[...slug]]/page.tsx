@@ -1,56 +1,21 @@
 export const dynamic = "force-dynamic";
 export const revalidate = 0;
 
-import {
-  Breadcrumb,
-  Filters,
-  Pagination,
-  Products,
-  SortBy,
-} from "@/components";
 import React from "react";
-import { sanitize } from "@/lib/sanitize";
+import { Breadcrumb, Products } from "@/components";
 
-// improve readabillity of category text, for example category text "smart-watches" will be "smart watches"
-const improveCategoryText = (text: string): string => {
-  if (text.indexOf("-") !== -1) {
-    let textArray = text.split("-");
-
-    return textArray.join(" ");
-  } else {
-    return text;
-  }
-};
-
-const ShopPage = async ({ params, searchParams }: { params: Promise<{ slug?: string[] }>, searchParams: Promise<{ [key: string]: string | string[] | undefined }> }) => {
-  // Await both params and searchParams
-  const awaitedParams = await params;
-  const awaitedSearchParams = await searchParams;
-  
-  return (
-    <div className="text-black bg-white">
-      <div className=" max-w-screen-2xl mx-auto px-10 max-sm:px-5">
-        <Breadcrumb />
-        <div className="grid grid-cols-[200px_1fr] gap-x-10 max-md:grid-cols-1 max-md:gap-y-5">
-          <Filters />
-          <div>
-            <div className="flex justify-between items-center max-lg:flex-col max-lg:gap-y-5">
-              <h2 className="text-2xl font-bold max-sm:text-xl max-[400px]:text-lg uppercase">
-                {awaitedParams?.slug && awaitedParams?.slug[0]?.length > 0
-                  ? sanitize(improveCategoryText(awaitedParams?.slug[0]))
-                  : "All products"}
-              </h2>
-
-              <SortBy />
-            </div>
-            <div className="divider"></div>
-            <Products params={awaitedParams} searchParams={awaitedSearchParams} />
-            <Pagination />
-          </div>
-        </div>
+const ShopPage = () => (
+  <main className="min-h-screen bg-white text-slate-950">
+    <div className="mx-auto max-w-screen-2xl px-4 pb-16 sm:px-6 lg:px-10">
+      <Breadcrumb />
+      <div className="mb-7 border-b border-slate-100 pb-6">
+        <p className="text-xs font-bold uppercase tracking-[0.2em] text-emerald-700">TECH STORE CATALOGUE</p>
+        <h1 className="mt-2 text-3xl font-extrabold tracking-tight sm:text-4xl">All products</h1>
+        <p className="mt-2 max-w-2xl text-sm text-slate-500">Explore electronics, development boards, sensors, components and project essentials.</p>
       </div>
+      <Products />
     </div>
-  );
-};
+  </main>
+);
 
 export default ShopPage;
