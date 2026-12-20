@@ -1,13 +1,23 @@
 "use client";
 
+import { useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { FiHome, FiGrid, FiHeart, FiShoppingCart, FiUser, FiCpu, FiSmartphone, FiCode, FiHeadphones } from "react-icons/fi";
+import {
+  FiMenu,
+  FiX,
+  FiHome,
+  FiGrid,
+  FiHeart,
+  FiShoppingCart,
+  FiUser,
+} from "react-icons/fi";
 import { useProductStore } from "@/app/_zustand/store";
 import { useWishlistStore } from "@/app/_zustand/wishlistStore";
 
 const StoreNavigation = () => {
   const pathname = usePathname();
+  const [open, setOpen] = useState(false);
   const { allQuantity } = useProductStore();
   const { wishQuantity } = useWishlistStore();
 
@@ -22,37 +32,62 @@ const StoreNavigation = () => {
   ];
 
   return (
-    <>
-      <nav aria-label="Store navigation" className="hidden border-y border-emerald-100 bg-white md:block">
-        <div className="mx-auto flex max-w-screen-2xl items-center justify-between px-5 sm:px-8 lg:px-12">
-          <div className="flex items-center gap-8 py-3">
-            <Link href="/shop" className="inline-flex items-center gap-2 text-sm font-bold text-slate-900 transition hover:text-emerald-700"><FiGrid /> Shop all</Link>
-            <Link href="/shop" className="inline-flex items-center gap-2 text-sm font-medium text-slate-600 transition hover:text-emerald-700"><FiSmartphone /> Electronics</Link>
-            <Link href="/shop" className="inline-flex items-center gap-2 text-sm font-medium text-slate-600 transition hover:text-emerald-700"><FiCpu /> Components</Link>
-            <Link href="/shop" className="inline-flex items-center gap-2 text-sm font-medium text-slate-600 transition hover:text-emerald-700"><FiCode /> Development boards</Link>
-            <Link href="/shop" className="inline-flex items-center gap-2 text-sm font-medium text-slate-600 transition hover:text-emerald-700"><FiHeadphones /> Accessories</Link>
-          </div>
-          <span className="text-xs font-semibold uppercase tracking-wider text-slate-400">Smart tech. Fair prices.</span>
-        </div>
-      </nav>
+    <div className="relative shrink-0">
+      <button
+        type="button"
+        aria-label={open ? "Close navigation menu" : "Open navigation menu"}
+        aria-expanded={open}
+        aria-controls="store-navigation-menu"
+        onClick={() => setOpen((value) => !value)}
+        className="flex h-10 w-10 items-center justify-center rounded-xl border border-emerald-100 bg-white text-slate-800 shadow-sm transition hover:border-emerald-300 hover:bg-emerald-50"
+      >
+        {open ? <FiX className="h-5 w-5" /> : <FiMenu className="h-5 w-5" />}
+      </button>
 
-      <nav aria-label="Mobile navigation" className="fixed inset-x-0 bottom-0 z-[60] border-t border-emerald-100 bg-white/95 pb-[env(safe-area-inset-bottom)] shadow-[0_-8px_24px_rgba(15,23,42,0.08)] backdrop-blur md:hidden">
-        <div className="mx-auto grid max-w-lg grid-cols-5">
-          {links.map(({ href, label, Icon, count }) => {
-            const active = href === "/" ? pathname === "/" : pathname.startsWith(href);
-            return (
-              <Link key={label} href={href} aria-label={label} className={`relative flex min-h-[62px] flex-col items-center justify-center gap-1 text-[10px] font-semibold transition-colors ${active ? "text-emerald-700" : "text-slate-500 hover:text-slate-900"}`}>
-                <span className="relative">
-                  <Icon className="h-[21px] w-[21px]" strokeWidth={active ? 2.5 : 1.8} />
-                  {typeof count === "number" && count > 0 && <span className="absolute -right-2 -top-2 flex h-4 min-w-4 items-center justify-center rounded-full bg-emerald-600 px-1 text-[9px] font-black text-white">{count > 99 ? "99+" : count}</span>}
-                </span>
-                <span>{label}</span>
-              </Link>
-            );
-          })}
-        </div>
-      </nav>
-    </>
+      {open && (
+        <>
+          <button
+            type="button"
+            aria-label="Close navigation menu"
+            onClick={() => setOpen(false)}
+            className="fixed inset-0 z-[70] cursor-default bg-slate-950/20"
+          />
+          <nav
+            id="store-navigation-menu"
+            aria-label="Main navigation"
+            className="absolute left-0 top-12 z-[80] w-64 overflow-hidden rounded-2xl border border-emerald-100 bg-white p-2 shadow-xl shadow-slate-900/15"
+          >
+            <div className="border-b border-emerald-50 px-3 py-3">
+              <p className="text-xs font-extrabold uppercase tracking-[0.16em] text-emerald-700">TECH STORE</p>
+              <p className="mt-1 text-xs text-slate-500">Explore the store</p>
+            </div>
+            <div className="py-1">
+              {links.map(({ href, label, Icon, count }) => {
+                const active = href === "/" ? pathname === "/" : pathname.startsWith(href);
+                return (
+                  <Link
+                    key={label}
+                    href={href}
+                    onClick={() => setOpen(false)}
+                    className={`flex items-center justify-between rounded-xl px-3 py-3 text-sm font-semibold transition ${active ? "bg-emerald-50 text-emerald-800" : "text-slate-700 hover:bg-slate-50"}`}
+                  >
+                    <span className="flex items-center gap-3">
+                      <Icon className="h-5 w-5" />
+                      {label}
+                    </span>
+                    {typeof count === "number" && count > 0 && (
+                      <span className="flex min-h-5 min-w-5 items-center justify-center rounded-full bg-emerald-600 px-1.5 text-[10px] font-bold text-white">
+                        {count > 99 ? "99+" : count}
+                      </span>
+                    )}
+                  </Link>
+                );
+              })}
+            </div>
+          </nav>
+        </>
+      )}
+    </div>
   );
 };
 
