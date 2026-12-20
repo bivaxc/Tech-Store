@@ -59,3 +59,25 @@ img{transition:transform 450ms cubic-bezier(.2,.7,.2,1)}
   .card,.dropdown-content,.modal-box{border-radius:16px}
   input,select,textarea{font-size:16px!important}
 }
+
+
+/* Android device frame integration: status bar, display cutouts and gesture area. */
+@media(max-width:767px){
+  html{min-height:100%;background:#ffffff}
+  body{
+    min-height:100dvh;
+    padding-bottom:calc(76px + env(safe-area-inset-bottom, 0px));
+    overscroll-behavior-y:contain;
+    -webkit-text-size-adjust:100%;
+  }
+  header{
+    padding-top:env(safe-area-inset-top, 0px);
+    min-height:calc(56px + env(safe-area-inset-top, 0px));
+  }
+  .mobile-tabbar{
+    padding-bottom:env(safe-area-inset-bottom, 0px);
+  }
+  main{
+    min-height:calc(100dvh - 132px - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px));
+  }
+}
