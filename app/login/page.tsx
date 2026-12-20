@@ -52,10 +52,11 @@ const LoginPage = () => {
     if (res?.error) {
       setError("Invalid email or password");
       toast.error("Invalid email or password");
-      if (res?.url) router.replace("/");
     } else {
       setError("");
       toast.success("Successful login");
+      const callbackUrl = searchParams.get("callbackUrl") || "/account";
+      router.replace(callbackUrl.startsWith("/") ? callbackUrl : "/account");
     }
   };
 
