@@ -33,7 +33,7 @@ export default function LoginPage() {
         return;
       }
       const requested = searchParams.get("callbackUrl") || "/account";
-      router.replace(requested.startsWith("/") ? requested : "/account");
+      router.replace(requested.startsWith("/") && !requested.startsWith("//") ? requested : "/account");
     } catch {
       setError("We could not sign you in. Please try again.");
     } finally {
