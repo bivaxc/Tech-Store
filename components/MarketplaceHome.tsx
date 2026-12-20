@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { FiMenu, FiSearch, FiHeart, FiShoppingCart, FiUser, FiHome, FiGrid, FiX, FiPlus, FiArrowRight } from "react-icons/fi";
 import { useProductStore } from "@/app/_zustand/store";
@@ -29,6 +29,7 @@ export default function MarketplaceHome({ products }: { products: Product[] }) {
   const [query, setQuery] = useState("");
   const [slide, setSlide] = useState(0);
   const [menuOpen, setMenuOpen] = useState(false);
+  const carouselRef = useRef<HTMLDivElement>(null);
   const cartCount = useProductStore((state) => state.allQuantity);
   const addToCart = useProductStore((state) => state.addToCart);
   const wishCount = useWishlistStore((state) => state.wishQuantity);
@@ -78,18 +79,16 @@ export default function MarketplaceHome({ products }: { products: Product[] }) {
       <div className="mx-auto max-w-6xl space-y-7 px-4 pb-8 pt-4">
         <section aria-label="Promotions">
           <div className="mb-3 flex items-center justify-between"><h1 className="text-[20px] font-extrabold leading-tight">Clearance Sale, Bigger Savings</h1><span className="rounded-full bg-[#fff0df] px-3 py-1 text-[10px] font-extrabold text-[#e47708]">HOT DEALS</span></div>
-          <div className={`relative min-h-[190px] overflow-hidden rounded-[22px] bg-gradient-to-br ${campaigns[slide].bg} p-5 text-white shadow-sm transition-colors duration-500`}>
-            <div className="absolute -right-8 -top-12 h-52 w-52 rounded-full border-[28px] border-white/10"/>
-            <div className="absolute -right-3 bottom-[-78px] h-48 w-48 rounded-full bg-white/10"/>
-            <div className="relative z-10 max-w-[75%]">
-              <span className="inline-flex rounded-full bg-[#e53935] px-3 py-1 text-[9px] font-black tracking-wider">{campaigns[slide].label}</span>
-              <h2 className="mt-3 text-[25px] font-black leading-[1.08] sm:text-3xl">{campaigns[slide].title}</h2>
-              <p className="mt-2 text-xs text-white/90">{campaigns[slide].copy}</p>
-              <Link href="/shop" className="mt-4 inline-flex items-center gap-2 rounded-full bg-white px-4 py-2.5 text-xs font-extrabold text-[#185b40]">Shop now <FiArrowRight/></Link>
-            </div>
-            <div className="absolute bottom-5 right-4 rounded-xl bg-white/95 px-3 py-2 text-right text-[#282828] shadow-md"><span className="block text-[9px] font-semibold text-[#777]">FEATURED DEALS</span><strong className="text-xs">{campaigns[slide].price}</strong></div>
+          <div ref={carouselRef} onScroll={(event) => { const node = event.currentTarget; const width = (node.firstElementChild as HTMLElement | null)?.offsetWidth || 1; setSlide(Math.max(0, Math.min(campaigns.length - 1, Math.round(node.scrollLeft / (width + 12))))); }} className="flex snap-x snap-mandatory gap-3 overflow-x-auto pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+            {campaigns.map((campaign, index) => <article key={campaign.label} className={`relative min-h-[190px] min-w-[88%] snap-start overflow-hidden rounded-[22px] bg-gradient-to-br ${campaign.bg} p-5 text-white shadow-sm`}>
+              <div className="absolute -right-8 -top-12 h-52 w-52 rounded-full border-[28px] border-white/10"/><div className="absolute -right-3 bottom-[-78px] h-48 w-48 rounded-full bg-white/10"/>
+              <div className="relative z-10 flex items-start justify-between gap-2">
+                <div className="max-w-[60%]"><span className="inline-flex rounded-full bg-[#e53935] px-3 py-1 text-[9px] font-black tracking-wider">{campaign.label}</span><h2 className="mt-3 text-[23px] font-black leading-[1.08] sm:text-3xl">{campaign.title}</h2><p className="mt-2 text-xs text-white/90">{campaign.copy}</p><Link href="/shop" className="mt-4 inline-flex items-center gap-2 rounded-full bg-white px-4 py-2.5 text-xs font-extrabold text-[#185b40]">Shop now <FiArrowRight/></Link></div>
+                <div className="flex min-w-0 flex-1 flex-col items-end gap-3 pt-3"><div className="flex -space-x-3">{products.slice(index, index + 3).concat(products.slice(0, Math.max(0, 3 - products.slice(index, index + 3).length))).slice(0,3).map((product, i) => <div key={product.id || i} className="grid h-[58px] w-[58px] place-items-center overflow-hidden rounded-full border-2 border-white bg-white p-2 shadow-md"><img src={product.mainImage || "/product_placeholder.jpg"} alt={product.title || "Electronics component"} className="h-full w-full object-contain"/></div>)}</div><div className="rounded-xl bg-white/95 px-3 py-2 text-right text-[#282828] shadow-sm"><span className="block text-[9px] font-semibold text-[#777]">FEATURED DEALS</span><strong className="text-xs">{campaign.price}</strong></div></div>
+              </div>
+            </article>)}
           </div>
-          <div className="mt-3 flex justify-center gap-2">{campaigns.map((item, index) => <button key={item.label} type="button" aria-label={`Show promotion ${index + 1}`} onClick={() => setSlide(index)} className={`h-2 rounded-full transition-all ${slide === index ? "w-7 bg-[#282828]" : "w-2 bg-[#d7d7d7]"}`}/>)}</div>
+          <div className="mt-3 flex justify-center gap-2">{campaigns.map((item, index) => <button key={item.label} type="button" aria-label={`Show promotion ${index + 1}`} onClick={() => { setSlide(index); const node = carouselRef.current; const first = node?.firstElementChild as HTMLElement | null; if (node && first) node.scrollTo({ left: index * (first.offsetWidth + 12), behavior: "smooth" }); }} className={`h-2 rounded-full transition-all ${slide === index ? "w-7 bg-[#282828]" : "w-2 bg-[#d7d7d7]"}`}/>)}</div>
         </section>
 
         <section>
@@ -104,8 +103,8 @@ export default function MarketplaceHome({ products }: { products: Product[] }) {
 
         <section>
           <div className="mb-3 flex items-center justify-between"><div><h2 className="text-[20px] font-extrabold">Recommended for you</h2><p className="mt-0.5 text-[11px] text-[#888]">Popular picks for your next project</p></div><Link href="/shop" aria-label="View all products" className="grid h-9 w-9 place-items-center rounded-full bg-[#282828] text-white"><FiArrowRight/></Link></div>
-          {products.length ? <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5">
-            {products.slice(0, 10).map((product) => <article key={product.id} className="overflow-hidden rounded-[16px] border border-[#ededed] bg-white">
+          {products.length ? <div className="-mx-4 flex gap-3 overflow-x-auto px-4 pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+            {products.slice(0, 10).map((product) => <article key={product.id} className="w-[158px] shrink-0 overflow-hidden rounded-[16px] border border-[#ededed] bg-white">
               <Link href={`/product/${product.slug}`} className="relative flex aspect-square items-center justify-center bg-[#f7f7f7] p-3"><img src={product.mainImage || "/product_placeholder.jpg"} alt={product.title} loading="lazy" className="h-full w-full object-contain"/></Link>
               <div className="p-3"><Link href={`/product/${product.slug}`} className="line-clamp-2 min-h-9 text-xs font-medium leading-4 text-[#555]">{product.title}</Link><div className="mt-2 flex items-center justify-between gap-2"><strong className="text-[13px] font-extrabold">{formatUGX(product.price)}</strong><button type="button" onClick={() => add(product)} disabled={!product.inStock} aria-label={`Add ${product.title} to cart`} className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-[#f68b1e] text-white disabled:bg-[#ccc]"><FiPlus/></button></div>{product.inStock <= 0 && <p className="mt-1 text-[10px] text-[#999]">Currently unavailable</p>}</div>
             </article>)}
@@ -115,7 +114,7 @@ export default function MarketplaceHome({ products }: { products: Product[] }) {
       </div>
 
       <nav aria-label="Bottom navigation" className="ts-bottom fixed inset-x-0 bottom-0 z-[60] grid grid-cols-5 border-t border-[#eee] bg-white px-2 pb-[env(safe-area-inset-bottom)] pt-2 md:hidden">
-        {[[FiHome,"Home","/"],[FiGrid,"Categories","/shop"],[FiShoppingCart,"Cart","/cart"],[FiHeart,"Wishlist","/wishlist"],[FiUser,"Account","/account"]].map(([Icon,label,href]: any) => <Link key={label} href={href} className={`flex min-h-12 flex-col items-center justify-center gap-1 text-[10px] font-semibold ${(href === "/" ? true : false) && "text-[#f68b1e]"} text-[#777]`}><Icon size={20}/><span>{label}</span></Link>)}
+        {[[FiHome,"Home","/"],[FiGrid,"Categories","/shop"],[FiShoppingCart,"Cart","/cart"],[FiHeart,"Wishlist","/wishlist"],[FiUser,"Account","/account"]].map(([Icon,label,href]: any) => <Link key={label} href={href} className={`flex min-h-12 flex-col items-center justify-center gap-1 text-[10px] font-semibold ${href === "/" ? "text-[#f68b1e]" : "text-[#777]"}`}><Icon size={20}/><span>{label}</span></Link>)}
       </nav>
     </main>
   );
