@@ -44,3 +44,18 @@ img{transition:transform 450ms cubic-bezier(.2,.7,.2,1)}
 }
 
 @media(max-width:767px){footer{display:none!important}}
+
+
+/* Mobile app shell: neutral canvas, compact app bar and tactile content surfaces. */
+@media(max-width:767px){
+  html,body{background:#f6f8f7!important;color:#17251e}
+  body{padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+  header{background:rgba(255,255,255,.97)!important;border-bottom:1px solid #e8eeeb!important;box-shadow:0 1px 5px rgba(16,24,20,.035)!important}
+  header .text-2xl{font-size:1.2rem;line-height:1.5rem}
+  main{min-height:calc(100dvh - 132px);background:#f6f8f7}
+  main>section{animation:fade-in 180ms ease-out both}
+  .mobile-tabbar{background:rgba(255,255,255,.98)!important;border-top:1px solid #e7ece9!important;box-shadow:0 -2px 12px rgba(16,24,20,.045)!important;padding-top:5px}
+  .mobile-tabbar a{min-height:52px}
+  .card,.dropdown-content,.modal-box{border-radius:16px}
+  input,select,textarea{font-size:16px!important}
+}
