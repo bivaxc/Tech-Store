@@ -90,3 +90,16 @@ img{transition:transform 450ms cubic-bezier(.2,.7,.2,1)}
   .mobile-tabbar a[aria-current="page"]{color:#f68b1e!important}
   .marketplace-home{background:#fff!important}
 }
+
+/* Fresh marketplace home: independent customer-facing shell. */
+body:has(.ts-market)>header,
+body:has(.ts-market)>footer,
+body:has(.ts-market)>.mobile-tabbar{display:none!important}
+body:has(.ts-market){padding-bottom:0!important;background:#fff!important;color:#282828!important}
+.ts-market{padding-bottom:76px}
+.ts-market .ts-topbar{border-bottom:1px solid #ededed;box-shadow:0 2px 12px rgba(0,0,0,.035)}
+.ts-market .ts-count{position:absolute;right:-9px;top:-9px;display:grid;min-width:16px;height:16px;place-items:center;border-radius:999px;background:#f68b1e;padding:0 4px;color:#fff;font-size:9px;font-style:normal;font-weight:800}
+.ts-market button:focus-visible,.ts-market a:focus-visible,.ts-market input:focus-visible{outline:3px solid rgba(246,139,30,.28);outline-offset:2px}
+.ts-market .ts-bottom{box-shadow:0 -4px 16px rgba(0,0,0,.06)}
+@media(min-width:768px){.ts-market{padding-bottom:0}.ts-market .ts-topbar>div:first-child{padding-top:18px;padding-bottom:14px}}
+@media(prefers-reduced-motion:reduce){.ts-market *{scroll-behavior:auto!important;transition:none!important}}
