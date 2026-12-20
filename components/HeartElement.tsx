@@ -1,30 +1,5 @@
-// *********************
-// Role of the component: Wishlist icon with quantity located in the header
-// Name of the component: HeartElement.tsx
-// Developer: Aleksandar Kuzmanovic
-// Version: 1.0
-// Component call: <HeartElement />
-// Input parameters: no input parameters
-// Output: wishlist icon with quantity
-// *********************
-
 "use client";
-import { useWishlistStore } from "@/app/_zustand/wishlistStore";
 import Link from "next/link";
-import React from "react";
-import { FaHeart } from "react-icons/fa6";
-
-const HeartElement = ({wishQuantity}: {wishQuantity: number}) => {
-  return (
-    <div className="relative">
-      <Link href="/wishlist">
-        <FaHeart className="text-2xl text-black" />
-        <span className="block w-6 h-6 font-bold bg-blue-600 text-white rounded-full flex justify-center items-center absolute top-[-17px] right-[-22px]">
-          { wishQuantity }
-        </span>
-      </Link>
-    </div>
-  );
-};
-
+import { FiHeart } from "react-icons/fi";
+const HeartElement=({wishQuantity}:{wishQuantity:number})=><Link href="/wishlist" aria-label={`Wishlist, ${wishQuantity} saved items`} className="relative inline-flex h-10 w-10 items-center justify-center rounded-xl text-slate-700 transition hover:bg-emerald-50 hover:text-emerald-700"><FiHeart className="h-5 w-5"/>{wishQuantity>0&&<span className="absolute -right-1 -top-1 flex h-5 min-w-5 items-center justify-center rounded-full bg-emerald-600 px-1 text-[10px] font-bold text-white">{wishQuantity>99?"99+":wishQuantity}</span>}</Link>;
 export default HeartElement;
