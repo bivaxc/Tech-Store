@@ -87,13 +87,13 @@ const Header = () => {
               </Link>
             </div>
             <div className="flex shrink-0 items-center gap-3">
-              <button type="button" aria-label={searchOpen ? "Close search" : "Open search"} onClick={() => setSearchOpen((open) => !open)} className="flex h-10 w-10 items-center justify-center rounded-full text-slate-600 hover:bg-emerald-50 md:hidden">
+              {pathname !== "/" && <button type="button" aria-label={searchOpen ? "Close search" : "Open search"} onClick={() => setSearchOpen((open) => !open)} className="flex h-10 w-10 items-center justify-center rounded-full text-slate-600 hover:bg-emerald-50 md:hidden">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="h-5 w-5"><circle cx="11" cy="11" r="7" /><path d="m20 20-4-4" /></svg>
-              </button>
+              </button>}
               <NotificationBell />
             </div>
           </div>
-          <div className={(searchOpen ? "block" : "hidden") + " mt-3 md:hidden"}><SearchInput /></div>
+          {pathname !== "/" && <div className={(searchOpen ? "block" : "hidden") + " mt-3 md:hidden"}><SearchInput /></div>}
           <div className="hidden md:block md:mt-3 md:w-full"><SearchInput /></div>
         </div>
       )}
