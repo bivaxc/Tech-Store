@@ -18,7 +18,7 @@ const categories = [
 ];
 
 const Hero = () => (
-  <section className="mx-auto max-w-screen-2xl px-4 pb-8 pt-6 sm:px-8 lg:px-12 lg:pt-8">
+  <section className="animate-fade-up mx-auto max-w-screen-2xl px-4 pb-8 pt-6 sm:px-8 lg:px-12 lg:pt-8">
     <div className="grid gap-4 lg:grid-cols-[230px_minmax(0,1fr)_245px]">
       <aside className="hidden overflow-hidden rounded-2xl border border-emerald-100 bg-white shadow-sm lg:block">
         <div className="border-b border-emerald-100 px-5 py-4">
