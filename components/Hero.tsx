@@ -1,4 +1,3 @@
-import Image from "next/image";
 import Link from "next/link";
 import { FiArrowRight, FiCpu, FiTruck, FiZap } from "react-icons/fi";
 
@@ -27,7 +26,7 @@ const Hero = () => (
             <span className="rounded-full bg-red-500/15 px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-red-200">TECH STORE</span>
           </div>
           <div className="relative flex h-[260px] items-center justify-center overflow-hidden rounded-2xl bg-gradient-to-br from-slate-100 to-slate-300 sm:h-[340px]">
-            <Image src="/product1.webp" alt="Featured technology product" fill priority sizes="(max-width: 768px) 90vw, 45vw" className="object-contain p-5 transition duration-700 hover:scale-105"/>
+            <img src="https://europe1.discourse-cdn.com/arduino/original/4X/4/4/a/44afbcfdf0ff044660ec28aabc2ff545b65df214.jpeg" alt="ESP32 development board" fetchPriority="high" className="h-full w-full object-contain p-5 transition duration-700 hover:scale-105"/>
           </div>
           <div className="flex items-center justify-between gap-4 px-2 pt-5">
             <div><p className="text-sm font-extrabold">Build. Test. Create.</p><p className="mt-1 text-xs text-slate-400">Everything starts with the right component.</p></div>
