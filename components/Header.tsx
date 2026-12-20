@@ -89,7 +89,7 @@ const Header = () => {
               <NotificationBell />
             </div>
           </div>
-          <div className="mt-2 w-full max-w-xs">
+          <div className="mt-3 w-full">
             <SearchInput />
           </div>
         </div>
