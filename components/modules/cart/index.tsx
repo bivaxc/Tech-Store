@@ -63,7 +63,7 @@ export const CartModule = () => {
                         ) : null}
                       </div> */}
                     <p className="mt-1 text-sm font-medium text-gray-900">
-                      ${formatUGX(product.price)}
+                      {formatUGX(product.price)}
                     </p>
                   </div>
 
@@ -119,7 +119,7 @@ export const CartModule = () => {
           <div className="flex items-center justify-between">
             <dt className="text-sm text-gray-600">Subtotal</dt>
             <dd className="text-sm font-medium text-gray-900">
-              ${formatUGX(total)}
+              {formatUGX(total)}
             </dd>
           </div>
           <div className="flex items-center justify-between border-t border-gray-200 pt-4">
