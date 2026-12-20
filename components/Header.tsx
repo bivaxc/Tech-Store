@@ -5,15 +5,12 @@ import React, { useEffect } from "react";
 import Image from "next/image";
 import SearchInput from "./SearchInput";
 import Link from "next/link";
-import CartElement from "./CartElement";
 import NotificationBell from "./NotificationBell";
-import HeartElement from "./HeartElement";
 import { signOut, useSession } from "next-auth/react";
 import toast from "react-hot-toast";
 import { useWishlistStore } from "@/app/_zustand/wishlistStore";
 import apiClient from "@/lib/api";
 import StoreNavigation from "./StoreNavigation";
-import { FiUser } from "react-icons/fi";
 
 const BrandWordmark = ({ compact = false }: { compact?: boolean }) => (
   <span
@@ -28,7 +25,7 @@ const BrandWordmark = ({ compact = false }: { compact?: boolean }) => (
 const Header = () => {
   const { data: session } = useSession();
   const pathname = usePathname();
-  const { wishlist, setWishlist, wishQuantity } = useWishlistStore();
+  const { wishlist, setWishlist } = useWishlistStore();
 
   const handleLogout = () => {
     setTimeout(() => signOut(), 1000);
@@ -80,16 +77,16 @@ const Header = () => {
   return (
     <header className="sticky top-0 z-50 border-b border-emerald-100 bg-white/95 backdrop-blur-xl">
       {pathname.startsWith("/admin") === false && (
-        <div className="mx-auto flex max-w-screen-2xl flex-wrap items-center justify-between gap-4 bg-white px-5 py-5 sm:px-8 lg:flex-nowrap lg:px-12 lg:py-6">
+        <div className="mx-auto flex max-w-screen-2xl flex-wrap items-center gap-3 bg-white px-4 py-4 sm:px-8 lg:flex-nowrap lg:px-12 lg:py-5">
+          <StoreNavigation />
           <Link href="/" className="shrink-0" aria-label="TECH STORE home">
             <BrandWordmark compact />
           </Link>
-          <SearchInput />
-          <div className="flex items-center gap-x-5 sm:gap-x-7">
-            <Link href="/account" aria-label="Account" className="hidden items-center gap-2 text-sm font-semibold text-slate-700 transition hover:text-emerald-700 sm:flex"><FiUser className="h-5 w-5" /> <span>Account</span></Link>
+          <div className="min-w-0 flex-1 lg:px-5">
+            <SearchInput />
+          </div>
+          <div className="flex shrink-0 items-center gap-3">
             <NotificationBell />
-            <HeartElement wishQuantity={wishQuantity} />
-            <CartElement />
           </div>
         </div>
       )}
@@ -122,7 +119,6 @@ const Header = () => {
           </div>
         </div>
       )}
-      <StoreNavigation />
     </header>
   );
 };
