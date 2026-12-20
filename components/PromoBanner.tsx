@@ -17,10 +17,21 @@ const campaigns = [
 ];
 
 export default function PromoBanner({ products = [] }: { products?: PromoProduct[] }) {
-  const [active, setActive] = useState(0);\n  const carouselRef = useRef<HTMLDivElement>(null);
+  const [active, setActive] = useState(0);
+  const carouselRef = useRef<HTMLDivElement>(null);
   const items = products.length ? products.slice(0, 3) : fallback;
   useEffect(() => {
-    const timer = window.setInterval(() => {\n      setActive((value) => {\n        const next = (value + 1) % campaigns.length;\n        const carousel = carouselRef.current;\n        if (carousel) {\n          const first = carousel.firstElementChild as HTMLElement | null;\n          if (first) carousel.scrollTo({ left: next * (first.offsetWidth + 12), behavior: "smooth" });\n        }\n        return next;\n      });\n    }, 4000);
+    const timer = window.setInterval(() => {
+      setActive((value) => {
+        const next = (value + 1) % campaigns.length;
+        const carousel = carouselRef.current;
+        if (carousel) {
+          const first = carousel.firstElementChild as HTMLElement | null;
+          if (first) carousel.scrollTo({ left: next * (first.offsetWidth + 12), behavior: "smooth" });
+        }
+        return next;
+      });
+    }, 4000);
     return () => window.clearInterval(timer);
   }, []);
 
