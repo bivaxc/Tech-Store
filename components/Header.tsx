@@ -77,16 +77,20 @@ const Header = () => {
   return (
     <header className="sticky top-0 z-50 border-b border-emerald-100 bg-white/95 backdrop-blur-xl">
       {pathname.startsWith("/admin") === false && (
-        <div className="mx-auto flex max-w-screen-2xl flex-wrap items-center gap-3 bg-white px-4 py-4 sm:px-8 lg:flex-nowrap lg:px-12 lg:py-5">
-          <StoreNavigation />
-          <Link href="/" className="shrink-0" aria-label="TECH STORE home">
-            <BrandWordmark compact />
-          </Link>
-          <div className="min-w-0 flex-1 lg:px-5">
-            <SearchInput />
+        <div className="mx-auto max-w-screen-2xl bg-white px-4 pb-3 pt-3 sm:px-8 lg:px-12">
+          <div className="flex items-center justify-between gap-3">
+            <div className="flex min-w-0 items-center gap-3">
+              <StoreNavigation />
+              <Link href="/" className="shrink-0" aria-label="TECH STORE home">
+                <BrandWordmark compact />
+              </Link>
+            </div>
+            <div className="flex shrink-0 items-center">
+              <NotificationBell />
+            </div>
           </div>
-          <div className="flex shrink-0 items-center gap-3">
-            <NotificationBell />
+          <div className="mx-auto mt-3 w-full max-w-md">
+            <SearchInput />
           </div>
         </div>
       )}
