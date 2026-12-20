@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 
 type PromoProduct = { id?: string; title?: string; price?: number; mainImage?: string };
@@ -17,10 +17,10 @@ const campaigns = [
 ];
 
 export default function PromoBanner({ products = [] }: { products?: PromoProduct[] }) {
-  const [active, setActive] = useState(0);
+  const [active, setActive] = useState(0);\n  const carouselRef = useRef<HTMLDivElement>(null);
   const items = products.length ? products.slice(0, 3) : fallback;
   useEffect(() => {
-    const timer = window.setInterval(() => setActive((value) => (value + 1) % campaigns.length), 4000);
+    const timer = window.setInterval(() => {\n      setActive((value) => {\n        const next = (value + 1) % campaigns.length;\n        const carousel = carouselRef.current;\n        if (carousel) {\n          const first = carousel.firstElementChild as HTMLElement | null;\n          if (first) carousel.scrollTo({ left: next * (first.offsetWidth + 12), behavior: "smooth" });\n        }\n        return next;\n      });\n    }, 4000);
     return () => window.clearInterval(timer);
   }, []);
 
@@ -29,7 +29,7 @@ export default function PromoBanner({ products = [] }: { products?: PromoProduct
       <div className="mb-3 flex items-center justify-between">
         <h2 className="text-[19px] font-extrabold tracking-tight text-[#282828]">Clearance Sale, Bigger Savings</h2>
       </div>
-      <div className="flex snap-x snap-mandatory gap-3 overflow-x-auto pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden" onScroll={(event) => { const el = event.currentTarget; const index = Math.round(el.scrollLeft / (el.firstElementChild?.clientWidth ? el.firstElementChild.clientWidth + 12 : 1)); if (index >= 0 && index < campaigns.length) setActive(index); }}>
+      <div ref={carouselRef} className="flex snap-x snap-mandatory gap-3 overflow-x-auto pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden" onScroll={(event) => { const el = event.currentTarget; const index = Math.round(el.scrollLeft / (el.firstElementChild?.clientWidth ? el.firstElementChild.clientWidth + 12 : 1)); if (index >= 0 && index < campaigns.length) setActive(index); }}>
         {campaigns.map((campaign, index) => (
           <article id={`promo-slide-${index}`} key={campaign.tag} className="relative min-w-[88%] snap-start overflow-hidden rounded-[22px] bg-gradient-to-br from-[#075b3d] via-[#08734b] to-[#19a36a] p-4 text-white shadow-sm">
             <div className="absolute -right-10 -top-12 h-44 w-44 rounded-full bg-white/10" />
