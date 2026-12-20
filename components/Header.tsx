@@ -89,7 +89,7 @@ const Header = () => {
           </Link>
           <SearchInput />
           <div className="flex items-center gap-x-5 sm:gap-x-7">
-            <Link href={session ? "/profile" : "/login"} aria-label="Account" className="hidden items-center gap-2 text-sm font-semibold text-slate-700 transition hover:text-red-600 sm:flex"><FiUser className="h-5 w-5" /> <span>Account</span></Link>
+            <Link href={session ? "/" : "/login"} aria-label="Account" className="hidden items-center gap-2 text-sm font-semibold text-slate-700 transition hover:text-red-600 sm:flex"><FiUser className="h-5 w-5" /> <span>Account</span></Link>
             <NotificationBell />
             <HeartElement wishQuantity={wishQuantity} />
             <CartElement />
