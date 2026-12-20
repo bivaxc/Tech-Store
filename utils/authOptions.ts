@@ -111,7 +111,7 @@ export const authOptions = {
     error: "/login",
   },
   session: {
-    strategy: "jwt",
+    strategy: "jwt" as const,
     maxAge: 15 * 60,
     updateAge: 5 * 60,
   },
