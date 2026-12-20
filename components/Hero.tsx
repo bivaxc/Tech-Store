@@ -1,45 +1,42 @@
 import Image from "next/image";
 import Link from "next/link";
-import { FiArrowRight, FiCpu, FiShield, FiTruck } from "react-icons/fi";
+import { FiArrowRight, FiCpu, FiTruck, FiZap } from "react-icons/fi";
 
-const Hero = () => {
-  return (
-    <section className="relative isolate overflow-hidden bg-slate-950 text-white">
-      <div className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_75%_45%,rgba(234,179,8,0.18),transparent_38%)]" />
-      <div className="mx-auto grid min-h-[540px] max-w-screen-2xl items-center gap-10 px-6 py-16 sm:px-10 lg:grid-cols-[1.05fr_0.95fr] lg:px-16 lg:py-20">
-        <div className="animate-fade-up">
-          <span className="mb-6 inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-4 py-2 text-xs font-semibold uppercase tracking-[0.2em] text-yellow-300">
-            <FiCpu /> Electronics & components
-          </span>
-          <h1 className="max-w-2xl text-4xl font-black leading-[1.08] tracking-tight sm:text-5xl lg:text-6xl">
-            Power your next <span className="text-yellow-400">big idea.</span>
-          </h1>
-          <p className="mt-6 max-w-xl text-base leading-7 text-slate-300 sm:text-lg">
-            Discover electronics, development boards and essential components for work, learning and your next project.
-          </p>
-          <div className="mt-9 flex flex-wrap gap-3">
-            <Link href="/shop" className="inline-flex items-center gap-3 rounded-xl bg-yellow-400 px-7 py-3.5 font-bold text-slate-950 shadow-lg shadow-yellow-400/10 transition duration-300 hover:-translate-y-1 hover:bg-yellow-300">
-              Explore store <FiArrowRight />
-            </Link>
-            <Link href="/shop" className="rounded-xl border border-white/20 px-7 py-3.5 font-semibold text-white transition hover:border-yellow-300 hover:text-yellow-300">
-              Browse products
-            </Link>
-          </div>
-          <div className="mt-12 flex flex-wrap gap-x-7 gap-y-4 text-sm text-slate-300">
-            <span className="inline-flex items-center gap-2"><FiTruck className="text-yellow-400" /> Convenient delivery</span>
-            <span className="inline-flex items-center gap-2"><FiShield className="text-yellow-400" /> Secure shopping</span>
-          </div>
+const Hero = () => (
+  <section className="relative isolate overflow-hidden bg-[#101827] text-white">
+    <div className="absolute inset-0 -z-10 bg-[radial-gradient(circle_at_78%_42%,rgba(250,204,21,0.18),transparent_32%),radial-gradient(circle_at_12%_90%,rgba(220,38,38,0.12),transparent_30%)]" />
+    <div className="mx-auto grid max-w-screen-2xl items-center gap-8 px-5 py-12 sm:px-8 sm:py-16 lg:grid-cols-[1.05fr_.95fr] lg:px-12 lg:py-20">
+      <div className="animate-fade-up">
+        <span className="inline-flex items-center gap-2 rounded-full border border-yellow-300/30 bg-yellow-300/10 px-4 py-2 text-[11px] font-extrabold uppercase tracking-[.2em] text-yellow-300"><FiZap /> Your ideas start here</span>
+        <h1 className="mt-6 max-w-2xl text-[2.65rem] font-black leading-[1.02] tracking-[-.055em] sm:text-6xl lg:text-[4.4rem]">Tools for the<br/><span className="text-yellow-300">things you build.</span></h1>
+        <p className="mt-6 max-w-xl text-base leading-7 text-slate-300 sm:text-lg">Explore development boards, sensors, electronic components and everyday tech essentials, all in one place.</p>
+        <div className="mt-8 flex flex-wrap gap-3">
+          <Link href="/shop" className="inline-flex items-center gap-3 rounded-xl bg-yellow-300 px-6 py-3.5 text-sm font-extrabold text-slate-950 shadow-lg shadow-yellow-300/10 transition hover:-translate-y-1 hover:bg-yellow-200">Shop products <FiArrowRight /></Link>
+          <Link href="/shop" className="rounded-xl border border-white/20 px-6 py-3.5 text-sm font-bold text-white transition hover:border-white/50 hover:bg-white/5">Explore categories</Link>
         </div>
-        <div className="relative mx-auto flex w-full max-w-lg items-center justify-center animate-float">
-          <div className="absolute h-72 w-72 rounded-full bg-yellow-400/10 blur-3xl sm:h-96 sm:w-96" />
-          <div className="relative flex h-[330px] w-full items-center justify-center rounded-[2rem] border border-white/10 bg-white/[0.04] p-8 shadow-2xl shadow-black/30 sm:h-[420px]">
-            <Image src="/watch for banner.png" width={430} height={430} alt="Featured smart technology" priority className="relative z-10 h-auto max-h-full w-auto object-contain drop-shadow-2xl" />
-            <span className="absolute bottom-6 left-6 rounded-full border border-white/10 bg-slate-900/80 px-4 py-2 text-xs font-semibold tracking-wide text-slate-200">TECH THAT MOVES YOU</span>
+        <div className="mt-10 flex flex-wrap gap-x-6 gap-y-3 text-xs font-semibold text-slate-300 sm:text-sm">
+          <span className="inline-flex items-center gap-2"><FiCpu className="text-yellow-300"/> Components & boards</span>
+          <span className="inline-flex items-center gap-2"><FiTruck className="text-yellow-300"/> Delivery arrangements</span>
+        </div>
+      </div>
+      <div className="relative mx-auto w-full max-w-xl animate-float">
+        <div className="absolute inset-8 rounded-full bg-yellow-300/10 blur-3xl"/>
+        <div className="relative overflow-hidden rounded-[2rem] border border-white/10 bg-white/[.06] p-4 shadow-2xl sm:p-7">
+          <div className="mb-4 flex items-center justify-between px-2">
+            <span className="text-xs font-bold uppercase tracking-[.18em] text-slate-300">The maker's collection</span>
+            <span className="rounded-full bg-red-500/15 px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-red-200">TECH STORE</span>
+          </div>
+          <div className="relative flex h-[260px] items-center justify-center overflow-hidden rounded-2xl bg-gradient-to-br from-slate-100 to-slate-300 sm:h-[340px]">
+            <Image src="/product1.webp" alt="Featured technology product" fill priority sizes="(max-width: 768px) 90vw, 45vw" className="object-contain p-5 transition duration-700 hover:scale-105"/>
+          </div>
+          <div className="flex items-center justify-between gap-4 px-2 pt-5">
+            <div><p className="text-sm font-extrabold">Build. Test. Create.</p><p className="mt-1 text-xs text-slate-400">Everything starts with the right component.</p></div>
+            <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-yellow-300 text-slate-950"><FiArrowRight className="text-xl"/></span>
           </div>
         </div>
       </div>
-    </section>
-  );
-};
+    </div>
+  </section>
+);
 
 export default Hero;
