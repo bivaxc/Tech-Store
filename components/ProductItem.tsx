@@ -3,13 +3,7 @@ import React from "react";
 import Link from "next/link";
 import { FiArrowUpRight, FiShoppingBag } from "react-icons/fi";
 import { sanitize } from "@/lib/sanitize";
-
-const formatUGX = (amount: number) =>
-  new Intl.NumberFormat("en-UG", {
-    style: "currency",
-    currency: "UGX",
-    maximumFractionDigits: 0,
-  }).format(Number(amount) || 0);
+import { formatUGX } from "@/lib/utils";
 
 const ProductItem = ({
   product,
