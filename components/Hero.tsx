@@ -39,7 +39,7 @@ const Hero = () => (
         </nav>
       </aside>
 
-      <div className="relative isolate min-h-[390px] overflow-hidden rounded-2xl bg-[#0b4934] shadow-lg shadow-emerald-950/10 sm:min-h-[430px]">
+      <div className="relative isolate min-h-[260px] overflow-hidden rounded-2xl bg-[#0b4934] shadow-lg shadow-emerald-950/10 sm:min-h-[300px]">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           src={ESP32_IMAGE}
@@ -48,11 +48,11 @@ const Hero = () => (
           className="absolute inset-0 -z-20 h-full w-full object-cover object-center opacity-35"
         />
         <div className="absolute inset-0 -z-10 bg-gradient-to-r from-[#062f22]/95 via-[#0b4934]/85 to-[#0b4934]/35" />
-        <div className="flex min-h-[390px] flex-col justify-center px-6 py-10 text-white sm:min-h-[430px] sm:px-10 lg:px-12">
+        <div className="flex min-h-[260px] flex-col justify-center px-5 py-7 text-white sm:min-h-[300px] sm:px-10 lg:px-12">
           <span className="inline-flex w-fit items-center gap-2 rounded-full border border-emerald-200/30 bg-white/10 px-3 py-2 text-[10px] font-extrabold uppercase tracking-[0.18em] text-emerald-100">
             <FiZap /> Your ideas start here
           </span>
-          <h1 className="mt-5 max-w-xl text-4xl font-black leading-[1.04] tracking-tight sm:text-5xl lg:text-[3.6rem]">
+          <h1 className="mt-5 max-w-xl text-[2rem] font-black leading-[1.04] tracking-tight sm:text-5xl lg:text-[3.6rem]">
             Tools for the things you build.
           </h1>
           <p className="mt-5 max-w-lg text-sm leading-6 text-white/85 sm:text-base sm:leading-7">
