@@ -6,6 +6,7 @@ import "svgmap/dist/svgMap.min.css";
 import SessionProvider from "@/utils/SessionProvider";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import MobileTabBar from "@/components/MobileTabBar";
 import Providers from "@/Providers";
 import SessionTimeoutWrapper from "@/components/SessionTimeoutWrapper";
 
@@ -34,6 +35,7 @@ export default async function RootLayout({
           <Header />
           <Providers>{children}</Providers>
           <Footer />
+          <MobileTabBar />
         </SessionProvider>
       </body>
     </html>
