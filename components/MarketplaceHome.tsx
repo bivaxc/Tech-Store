@@ -35,7 +35,15 @@ export default function MarketplaceHome({ products }: { products: Product[] }) {
   const wishCount = useWishlistStore((state) => state.wishQuantity);
 
   useEffect(() => {
-    const timer = window.setInterval(() => setSlide((current) => (current + 1) % campaigns.length), 4000);
+    const timer = window.setInterval(() => {
+      setSlide((current) => {
+        const nextIndex = (current + 1) % campaigns.length;
+        const node = carouselRef.current;
+        const first = node?.firstElementChild as HTMLElement | null;
+        if (node && first) node.scrollTo({ left: nextIndex * (first.offsetWidth + 12), behavior: "smooth" });
+        return nextIndex;
+      });
+    }, 4000);
     return () => window.clearInterval(timer);
   }, []);
 
