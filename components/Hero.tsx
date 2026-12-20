@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { FiArrowRight, FiCpu, FiShieldCheck, FiTruck } from "react-icons/fi";
+import { FiArrowRight, FiCpu, FiShield, FiTruck } from "react-icons/fi";
 
 const Hero = () => {
   return (
@@ -27,7 +27,7 @@ const Hero = () => {
           </div>
           <div className="mt-12 flex flex-wrap gap-x-7 gap-y-4 text-sm text-slate-300">
             <span className="inline-flex items-center gap-2"><FiTruck className="text-yellow-400" /> Convenient delivery</span>
-            <span className="inline-flex items-center gap-2"><FiShieldCheck className="text-yellow-400" /> Secure shopping</span>
+            <span className="inline-flex items-center gap-2"><FiShield className="text-yellow-400" /> Secure shopping</span>
           </div>
         </div>
         <div className="relative mx-auto flex w-full max-w-lg items-center justify-center animate-float">
