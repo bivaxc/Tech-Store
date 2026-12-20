@@ -12,7 +12,7 @@ const ProductItem = ({
   color: string;
 }) => {
   return (
-    <article className="group flex min-w-0 flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition duration-300 hover:-translate-y-1 hover:border-slate-300 hover:shadow-xl hover:shadow-slate-200/70">
+    <article className="group flex min-w-0 flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition duration-300 hover:-translate-y-1 hover:border-emerald-200 hover:shadow-xl hover:shadow-emerald-900/10">
       <Link href={`/product/${product.slug}`} className="relative flex h-44 items-center justify-center overflow-hidden bg-slate-50 p-4 sm:h-60">
         <Image
           src={product.mainImage ? `/${product.mainImage}` : "/product_placeholder.jpg"}
@@ -29,7 +29,7 @@ const ProductItem = ({
           {sanitize(product.title)}
         </Link>
         <p className="mt-3 text-base font-extrabold tracking-tight text-slate-950 sm:text-lg">{formatUGX(product.price)}</p>
-        <Link href={`/product/${product.slug}`} className="mt-4 inline-flex items-center justify-center gap-2 rounded-xl bg-emerald-600 px-3 py-2.5 text-xs font-bold text-white transition hover:bg-emerald-600 sm:text-sm">
+        <Link href={`/product/${product.slug}`} className="mt-4 inline-flex items-center justify-center gap-2 rounded-xl bg-emerald-600 px-3 py-2.5 text-xs font-bold text-white transition hover:bg-emerald-700 sm:text-sm">
           <FiShoppingBag /> View product
         </Link>
       </div>
