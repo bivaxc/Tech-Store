@@ -12,7 +12,7 @@ const Footer = () => {
             <Link href="/" className="inline-flex items-center whitespace-nowrap text-3xl font-black tracking-[-0.07em] text-slate-950" aria-label="TECH STORE home">
               TECH<span className="ml-1 text-red-600">STORE</span>
               <span className="ml-1.5 mt-0.5 h-2 w-2 self-start rounded-full bg-yellow-400" />
-            </a>
+            </Link>
             <p className="mt-4 max-w-xs text-sm leading-6 text-gray-600">
               Electronics, components and tools for your next idea.
             </p>
