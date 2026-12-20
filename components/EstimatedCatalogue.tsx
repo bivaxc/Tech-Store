@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { FiArrowUpRight, FiInfo } from "react-icons/fi";
+import { FiArrowUpRight } from "react-icons/fi";
 import { formatUGX } from "@/lib/utils";
 
 const products = [
@@ -16,10 +16,6 @@ const products = [
 
 const EstimatedCatalogue = () => (
   <div>
-    <div className="mb-5 flex items-start gap-3 rounded-xl border border-amber-200 bg-amber-50 p-4 text-amber-950">
-      <FiInfo className="mt-0.5 shrink-0"/>
-      <p className="text-xs leading-5"><strong>Indicative catalogue.</strong> Prices are editable estimates in UGX. Images are product references. Confirm supplier, exact variant, final price and stock before accepting orders.</p>
-    </div>
     <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5">
       {products.map((product) => <article key={product.name} className="group overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-xl">
         <Link href="/shop" className="block">
