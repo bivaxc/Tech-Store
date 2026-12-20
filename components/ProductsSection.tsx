@@ -1,55 +1,50 @@
-// *********************
-// Role of the component: products section intended to be on the home page
-// Name of the component: ProductsSection.tsx
-// Developer: Aleksandar Kuzmanovic
-// Version: 1.0
-// Component call: <ProductsSection slug={slug} />
-// Input parameters: no input parameters
-// Output: products grid
-// *********************
-
 import React from "react";
 import ProductItem from "./ProductItem";
-import Heading from "./Heading";
 import apiClient from "@/lib/api";
+import Link from "next/link";
+import { FiArrowRight, FiPackage } from "react-icons/fi";
 
 const ProductsSection = async () => {
   let products = [];
-  
+
   try {
-    // sending API request for getting all products
     const data = await apiClient.get("/api/products");
-    
-    if (!data.ok) {
-      console.error('Failed to fetch products:', data.statusText);
-      products = [];
-    } else {
+    if (data.ok) {
       const result = await data.json();
-      // Ensure products is an array
       products = Array.isArray(result) ? result : [];
+    } else {
+      console.error("Failed to fetch products:", data.statusText);
     }
   } catch (error) {
-    console.error('Error fetching products:', error);
-    products = [];
+    console.error("Error fetching products:", error);
   }
 
   return (
-    <div className="bg-blue-500 border-t-4 border-white">
-      <div className="max-w-screen-2xl mx-auto pt-20">
-        <Heading title="FEATURED PRODUCTS" />
-        <div className="grid grid-cols-4 justify-items-center max-w-screen-2xl mx-auto py-10 gap-x-2 px-10 gap-y-8 max-xl:grid-cols-3 max-md:grid-cols-2 max-sm:grid-cols-1">
-          {products.length > 0 ? (
-            products.map((product: any) => (
-              <ProductItem key={product.id} product={product} color="white" />
-            ))
-          ) : (
-            <div className="col-span-full text-center text-white py-10">
-              <p>No products available at the moment.</p>
-            </div>
-          )}
+    <section className="bg-white px-6 py-16 sm:px-10 lg:px-16">
+      <div className="mx-auto max-w-screen-2xl">
+        <div className="mb-9 flex items-end justify-between gap-4">
+          <div>
+            <p className="text-xs font-bold uppercase tracking-[0.22em] text-red-600">Picked for your setup</p>
+            <h2 className="mt-2 text-3xl font-extrabold tracking-tight text-slate-950 sm:text-4xl">Featured products</h2>
+            <p className="mt-2 text-sm text-slate-500">Useful tech, components and accessories.</p>
+          </div>
+          <Link href="/shop" className="inline-flex shrink-0 items-center gap-2 text-sm font-bold text-slate-900 transition hover:text-red-600">View all <FiArrowRight /></Link>
         </div>
+        {products.length > 0 ? (
+          <div className="grid grid-cols-2 gap-4 sm:grid-cols-2 lg:grid-cols-4 lg:gap-6">
+            {products.slice(0, 8).map((product: any) => (
+              <ProductItem key={product.id} product={product} color="black" />
+            ))}
+          </div>
+        ) : (
+          <div className="rounded-2xl border border-dashed border-slate-300 bg-slate-50 px-6 py-14 text-center">
+            <FiPackage className="mx-auto text-3xl text-slate-400" />
+            <p className="mt-3 font-semibold text-slate-800">Products are being prepared</p>
+            <p className="mt-1 text-sm text-slate-500">Please check back soon.</p>
+          </div>
+        )}
       </div>
-    </div>
+    </section>
   );
 };
 
