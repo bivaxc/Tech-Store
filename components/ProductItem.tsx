@@ -34,7 +34,7 @@ const ProductItem = ({ product }: { product: Product; color: string }) => {
       toast("Already in your wishlist");
       return;
     }
-    addToWishlist(product as ProductInWishlist);
+    addToWishlist({ id: product.id, title: product.title, price: product.price, image: product.mainImage, slug: product.slug, stockAvailabillity: product.inStock });
     toast.success("Added to wishlist");
   };
 
