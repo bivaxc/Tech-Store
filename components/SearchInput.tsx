@@ -32,10 +32,10 @@ const SearchInput = () => {
         type="text"
         value={searchInput}
         onChange={(e) => setSearchInput(e.target.value)}
-        placeholder="Search phones, components, accessories..."
-        className="input input-bordered h-12 w-full rounded-r-none border-slate-200 bg-slate-50 text-sm outline-none focus:border-yellow-400 focus:outline-none" 
+        placeholder="Search components, sensors, boards, accessories..."
+        className="input input-bordered h-12 w-full rounded-r-none border-slate-200 bg-slate-50 text-sm outline-none focus:border-emerald-300 focus:outline-none" 
       />
-      <button type="submit" className="btn h-12 min-h-12 rounded-l-none rounded-r-xl border-0 bg-slate-950 px-5 text-white hover:bg-red-600" >
+      <button type="submit" className="btn h-12 min-h-12 rounded-l-none rounded-r-xl border-0 bg-emerald-600 px-5 text-white hover:bg-emerald-600" >
         Search
       </button>
     </form>
