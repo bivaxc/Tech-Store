@@ -33,7 +33,6 @@ const products = [
   ["Ceramic Capacitor Kit","Generic","20000","Electronic Components","Assorted ceramic capacitors for filtering, timing and circuit experiments.","photo-1518770660439-4636190af475"],
   ["830-Point Solderless Breadboard","Generic","10000","Electronic Components","Reusable 830-point solderless breadboard for temporary circuit assembly.","photo-1553406830-ef2513450d76"],
   ["Jumper Wire Set  M-M / M-F / F-F","Generic","15000","Electronic Components","Flexible jumper wire assortment for breadboard and development-board connections.","photo-1553406830-ef2513450d76"],
-  ["1-Channel 5V Relay Module","Generic","9000","Electronic Components","Single-channel relay module for simple microcontroller switching projects.","photo-1518770660439-4636190af475"],
 
   // Power supplies and batteries
   ["18650 Single Battery Holder","Generic","6000","Power & Batteries","Single-cell 18650 battery holder with wire leads for prototype power.","photo-1609592806596-b43bada2f2c3"],
