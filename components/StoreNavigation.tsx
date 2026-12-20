@@ -23,7 +23,7 @@ const StoreNavigation = () => {
 
   return (
     <>
-      <nav aria-label="Store navigation" className="hidden border-y border-slate-100 bg-white md:block">
+      <nav aria-label="Store navigation" className="hidden border-y border-emerald-100 bg-white md:block">
         <div className="mx-auto flex max-w-screen-2xl items-center justify-between px-5 sm:px-8 lg:px-12">
           <div className="flex items-center gap-8 py-3">
             <Link href="/shop" className="inline-flex items-center gap-2 text-sm font-bold text-slate-900 transition hover:text-emerald-700"><FiGrid /> Shop all</Link>
@@ -44,7 +44,7 @@ const StoreNavigation = () => {
               <Link key={label} href={href} aria-label={label} className={`relative flex min-h-[62px] flex-col items-center justify-center gap-1 text-[10px] font-semibold transition-colors ${active ? "text-emerald-700" : "text-slate-500 hover:text-slate-900"}`}>
                 <span className="relative">
                   <Icon className="h-[21px] w-[21px]" strokeWidth={active ? 2.5 : 1.8} />
-                  {typeof count === "number" && count > 0 && <span className="absolute -right-2 -top-2 flex h-4 min-w-4 items-center justify-center rounded-full bg-emerald-100 px-1 text-[9px] font-black text-white">{count > 99 ? "99+" : count}</span>}
+                  {typeof count === "number" && count > 0 && <span className="absolute -right-2 -top-2 flex h-4 min-w-4 items-center justify-center rounded-full bg-emerald-600 px-1 text-[9px] font-black text-white">{count > 99 ? "99+" : count}</span>}
                 </span>
                 <span>{label}</span>
               </Link>
