@@ -1,7 +1,6 @@
 "use client";
 import { useProductStore } from "@/app/_zustand/store";
 import toast from "react-hot-toast";
-import Image from "next/image";
 import Link from "next/link";
 import { FiArrowLeft, FiShield, FiTrash2, FiShoppingBag, FiTruck } from "react-icons/fi";
 import QuantityInputCart from "@/components/QuantityInputCart";
@@ -34,7 +33,7 @@ export const CartModule = () => {
         <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
           {products.map((product, index) => (
             <article key={product.id} className={`flex flex-col gap-4 p-4 sm:flex-row sm:items-center sm:p-5 ${index ? "border-t border-slate-100" : ""}`}>
-              <div className="relative flex h-28 w-full shrink-0 items-center justify-center overflow-hidden rounded-xl bg-[#f7faf8] sm:w-28"><Image fill sizes="112px" src={product.image ? `/${product.image}` : "/product_placeholder.jpg"} alt={sanitize(product.title)} className="object-contain p-3" /></div>
+              <div className="relative flex h-28 w-full shrink-0 items-center justify-center overflow-hidden rounded-xl bg-[#f7faf8] sm:w-28">{/* eslint-disable-next-line @next/next/no-img-element */}<img src={product.image ? (/^https?:\\/\\//i.test(product.image) || product.image.startsWith("/") ? product.image : `/${product.image}`) : "/product_placeholder.jpg"} alt={sanitize(product.title)} className="h-full w-full object-contain p-3" loading="lazy" /></div>
               <div className="flex min-w-0 flex-1 flex-col justify-between gap-4 sm:flex-row sm:items-center">
                 <div className="min-w-0"><h3 className="line-clamp-2 text-sm font-bold leading-5 text-slate-900 sm:text-base">{sanitize(product.title)}</h3><p className="mt-1.5 text-xs text-slate-500">{formatUGX(product.price)} <span className="text-slate-400">per item</span></p><button type="button" onClick={() => remove(product.id)} className="mt-3 inline-flex items-center gap-1.5 text-xs font-medium text-slate-400 hover:text-rose-600"><FiTrash2 /> Remove</button></div>
                 <div className="flex items-center justify-between gap-4 sm:flex-col sm:items-end"><QuantityInputCart product={product} /><p className="min-w-28 text-right text-base font-extrabold text-slate-900">{formatUGX(product.price * product.amount)}</p></div>
