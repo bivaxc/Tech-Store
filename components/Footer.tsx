@@ -1,75 +1,38 @@
-import { navigation } from "@/lib/utils";
-import React from "react";
 import Link from "next/link";
+import { FiArrowUpRight, FiCpu, FiMail, FiMapPin } from "react-icons/fi";
 
-const Footer = () => {
-  return (
-    <footer className="bg-white" aria-labelledby="footer-heading">
-      <div className="mx-auto max-w-screen-2xl px-6 pt-24 pb-14 lg:px-8">
-        <h2 id="footer-heading" className="sr-only">Footer</h2>
-        <div className="xl:grid xl:grid-cols-3 xl:gap-8">
-          <div>
-            <Link href="/" className="inline-flex items-center whitespace-nowrap text-3xl font-black tracking-[-0.07em] text-slate-950" aria-label="TECH STORE home">
-              TECH<span className="ml-1 text-red-600">STORE</span>
-              <span className="ml-1.5 mt-0.5 h-2 w-2 self-start rounded-full bg-yellow-400" />
-            </Link>
-            <p className="mt-4 max-w-xs text-sm leading-6 text-gray-600">
-              Electronics, components and tools for your next idea.
-            </p>
-          </div>
-          <div className="mt-16 grid grid-cols-2 gap-8 xl:col-span-2 xl:mt-0">
-            <div className="md:grid md:grid-cols-2 md:gap-8">
-              <div>
-                <h3 className="text-lg font-bold leading-6 text-slate-950">Sale</h3>
-                <ul role="list" className="mt-6 space-y-4">
-                  {navigation.sale.map((item) => (
-                    <li key={item.name}>
-                      <a href={item.href} className="text-sm leading-6 text-black hover:text-red-600">{item.name}</a>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-              <div className="mt-10 md:mt-0">
-                <h3 className="text-base font-bold leading-6 text-slate-950">About Us</h3>
-                <ul role="list" className="mt-6 space-y-4">
-                  {navigation.about.map((item) => (
-                    <li key={item.name}>
-                      <a href={item.href} className="text-sm leading-6 text-black hover:text-red-600">{item.name}</a>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </div>
-            <div className="md:grid md:grid-cols-2 md:gap-8">
-              <div>
-                <h3 className="text-base font-bold leading-6 text-slate-950">Buying</h3>
-                <ul role="list" className="mt-6 space-y-4">
-                  {navigation.buy.map((item) => (
-                    <li key={item.name}>
-                      <a href={item.href} className="text-sm leading-6 text-black hover:text-red-600">{item.name}</a>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-              <div className="mt-10 md:mt-0">
-                <h3 className="text-base font-bold leading-6 text-slate-950">Support</h3>
-                <ul role="list" className="mt-6 space-y-4">
-                  {navigation.help.map((item) => (
-                    <li key={item.name}>
-                      <a href={item.href} className="text-sm leading-6 text-black hover:text-red-600">{item.name}</a>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </div>
+const Footer = () => (
+  <footer className="bg-[#101827] text-white">
+    <div className="mx-auto max-w-screen-2xl px-5 py-12 sm:px-8 lg:px-12 lg:py-16">
+      <div className="grid gap-10 md:grid-cols-[1.3fr_.7fr_.8fr]">
+        <div>
+          <Link href="/" aria-label="TECH STORE home" className="inline-flex items-center text-3xl font-black tracking-[-.07em]">TECH<span className="ml-1 text-red-400">STORE</span><span className="ml-2 mt-0.5 h-2 w-2 self-start rounded-full bg-yellow-300"/></Link>
+          <p className="mt-4 max-w-sm text-sm leading-7 text-slate-300">Electronics, development boards and components for people who like to build, repair and create.</p>
+          <div className="mt-6 flex items-center gap-2 text-xs font-semibold text-slate-400"><FiMapPin className="text-yellow-300"/> Uganda</div>
+        </div>
+        <div>
+          <h3 className="text-sm font-extrabold uppercase tracking-widest text-yellow-300">Explore</h3>
+          <div className="mt-5 grid gap-3 text-sm text-slate-300">
+            <Link className="transition hover:text-white" href="/shop">All products</Link>
+            <Link className="transition hover:text-white" href="/cart">Shopping cart</Link>
+            <Link className="transition hover:text-white" href="/wishlist">Wishlist</Link>
           </div>
         </div>
-        <div className="mt-14 border-t border-gray-200 pt-6 text-xs text-gray-500">
-          © {new Date().getFullYear()} TECH STORE. All rights reserved.
+        <div>
+          <h3 className="text-sm font-extrabold uppercase tracking-widest text-yellow-300">Your account</h3>
+          <div className="mt-5 grid gap-3 text-sm text-slate-300">
+            <Link className="transition hover:text-white" href="/login">Sign in</Link>
+            <Link className="transition hover:text-white" href="/register">Create account</Link>
+            <Link className="inline-flex items-center gap-2 transition hover:text-white" href="/shop">Start shopping <FiArrowUpRight/></Link>
+          </div>
         </div>
       </div>
-    </footer>
-  );
-};
+      <div className="mt-12 flex flex-col gap-3 border-t border-white/10 pt-6 text-xs text-slate-400 sm:flex-row sm:items-center sm:justify-between">
+        <span>© {new Date().getFullYear()} TECH STORE. All rights reserved.</span>
+        <span className="inline-flex items-center gap-2"><FiCpu className="text-yellow-300"/> Smart tech. Practical prices.</span>
+      </div>
+    </div>
+  </footer>
+);
 
 export default Footer;
