@@ -20,13 +20,13 @@ const ProductsSection = async () => {
   }
 
   return (
-    <section className="bg-white px-6 py-16 sm:px-10 lg:px-16">
+    <section className="bg-white px-5 py-14 sm:px-8 lg:px-12">
       <div className="mx-auto max-w-screen-2xl">
         <div className="mb-9 flex items-end justify-between gap-4">
           <div>
-            <p className="text-xs font-bold uppercase tracking-[0.22em] text-red-600">Picked for your setup</p>
-            <h2 className="mt-2 text-3xl font-extrabold tracking-tight text-slate-950 sm:text-4xl">Featured products</h2>
-            <p className="mt-2 text-sm text-slate-500">Useful tech, components and accessories.</p>
+            <p className="text-xs font-bold uppercase tracking-[0.22em] text-red-600">THE TECH STORE EDIT</p>
+            <h2 className="mt-2 text-3xl font-extrabold tracking-tight text-slate-950 sm:text-4xl">Popular picks</h2>
+            <p className="mt-2 text-sm text-slate-500">Hand-picked essentials for your next build and everyday setup.</p>
           </div>
           <Link href="/shop" className="inline-flex shrink-0 items-center gap-2 text-sm font-bold text-slate-900 transition hover:text-red-600">View all <FiArrowRight /></Link>
         </div>
