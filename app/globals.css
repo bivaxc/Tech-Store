@@ -173,3 +173,21 @@ body:has(.ts-market){padding:0!important;background:#fff!important;color:var(--t
 @media(min-width:520px){.ts-promo{flex-basis:76%;min-height:218px;padding:20px}.ts-promo-products{flex-direction:row;align-items:flex-start;gap:5px}.ts-promo-image{width:60px;height:60px}.ts-category-grid{gap:13px}.ts-category span{font-size:11px}.ts-product-card{flex-basis:175px}}
 @media(min-width:768px){.ts-market{padding-bottom:24px}.ts-market-sticky{padding:14px 24px}.ts-market-content{padding:25px 24px 40px;gap:34px}.ts-promo-track{margin-right:0;padding-right:0}.ts-promo{flex-basis:48%;min-height:230px}.ts-category-grid{grid-template-columns:repeat(6,minmax(0,1fr))}.ts-bottom-nav{display:none}.ts-product-card{flex-basis:190px}}
 @media(prefers-reduced-motion:reduce){.ts-market *{scroll-behavior:auto!important;transition:none!important}}
+
+
+/* WhatsApp-inspired app chrome: brand and actions stay in the top app bar; destinations stay in the bottom tab row. */
+.ts-appbar{position:sticky;top:0;z-index:90;display:flex;align-items:center;justify-content:space-between;min-height:58px;padding:0 16px;background:#fff;border-bottom:1px solid #ededee}
+.ts-appbar-title{font-size:20px;font-weight:800;letter-spacing:-.55px;color:#222}
+.ts-appbar-actions{display:flex;align-items:center;gap:5px}
+.ts-appbar-icon{position:relative;display:grid;place-items:center;width:40px;height:40px;border:0;border-radius:50%;background:transparent;color:#303030;text-decoration:none}
+.ts-appbar-icon:active{background:#f1f2f2}
+.ts-appbar-count{position:absolute;top:1px;right:0;display:grid;min-width:16px;height:16px;place-items:center;padding:0 3px;border-radius:99px;background:#e53935;color:#fff;font-size:9px;font-weight:800}
+.ts-menu-wrap{position:relative}
+.ts-overflow-menu{position:absolute;top:46px;right:0;z-index:100;display:flex;min-width:190px;flex-direction:column;padding:7px;border:1px solid #ececec;border-radius:13px;background:#fff;box-shadow:0 8px 28px rgba(0,0,0,.15)}
+.ts-overflow-menu a{padding:12px 13px;border-radius:8px;color:#282828;text-decoration:none;font-size:13px;font-weight:600}
+.ts-overflow-menu a:active,.ts-overflow-menu a:hover{background:#f5f5f5}
+.ts-market-sticky{position:relative;top:auto;padding:8px 16px 10px;border-bottom:1px solid #f3f3f3}
+.ts-search{height:40px;max-width:100%;border-radius:10px;padding:0 13px}
+.ts-search input{font-size:13px}
+.ts-market{padding-bottom:calc(74px + env(safe-area-inset-bottom))}
+@media(min-width:768px){.ts-appbar{padding:0 max(24px,calc((100vw - 1120px)/2));}.ts-market-sticky{padding:10px 24px}.ts-market{padding-bottom:24px}}
