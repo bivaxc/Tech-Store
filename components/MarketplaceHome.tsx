@@ -3,7 +3,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { useProductStore } from "@/app/_zustand/store";
-import { formatUGX } from "@/lib/utils";
 import toast from "react-hot-toast";
 import SearchBar from "@/components/marketplace/SearchBar";
 import PromoBanner, { Campaign } from "@/components/marketplace/PromoBanner";
