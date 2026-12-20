@@ -2,6 +2,8 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
+import Link from "next/link";
+import { FiMoreVertical, FiShoppingCart, FiUser, FiX } from "react-icons/fi";
 import { useProductStore } from "@/app/_zustand/store";
 import toast from "react-hot-toast";
 import SearchBar from "@/components/marketplace/SearchBar";
@@ -38,6 +40,8 @@ export default function MarketplaceHome({ products }: { products: ProductInput[]
   const router = useRouter();
   const carouselRef = useRef<HTMLDivElement>(null);
   const [slide, setSlide] = useState(0);
+  const [menuOpen, setMenuOpen] = useState(false);
+  const menuRef = useRef<HTMLDivElement>(null);
   const cartCount = useProductStore((state) => state.allQuantity);
   const addToCart = useProductStore((state) => state.addToCart);
 
@@ -45,6 +49,21 @@ export default function MarketplaceHome({ products }: { products: ProductInput[]
     () => (Array.isArray(products) ? products : []).filter((item) => item && item.id && item.slug).map((item) => ({ ...item, mainImage: normaliseImage(item.mainImage), price: Number(item.price) || 0, inStock: Number(item.inStock) || 0 })),
     [products]
   );
+
+  useEffect(() => {
+    const closeMenu = (event: MouseEvent | TouchEvent) => {
+      if (menuRef.current && !menuRef.current.contains(event.target as Node)) setMenuOpen(false);
+    };
+    const closeOnScroll = () => setMenuOpen(false);
+    document.addEventListener("mousedown", closeMenu);
+    document.addEventListener("touchstart", closeMenu);
+    window.addEventListener("scroll", closeOnScroll, { passive: true });
+    return () => {
+      document.removeEventListener("mousedown", closeMenu);
+      document.removeEventListener("touchstart", closeMenu);
+      window.removeEventListener("scroll", closeOnScroll);
+    };
+  }, []);
 
   useEffect(() => {
     const timer = window.setInterval(() => {
